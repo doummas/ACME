@@ -1,63 +1,29 @@
-ACME Corporation
+# 🏢 ACME Corporation — Enterprise Lab Blueprint
 
-1. Company Overview
+> **Simulated Organization Profile**
+> * **Company Name:** ACME Corporation
+> * **Industry:** Technology
+> * **Total Headcount:** 50 Simulated Employees
+> * **Core Departments:** Management, IT, HR, Finance, Sales, Red Team, Blue Team
 
+---
 
-. Company name: ACME Corporation.
-. Business activity: technology company.
-. Number of simulated employees: 50.
-. Departments: IT, HR, Finance, Sales, Management.
-. Employee roles and responsibilities.
-. Applications the company needs.
-. Infrastructure the company needs.
+## 🎯 Project Objectives
+* **Build from Scratch:** Stand up a realistic, end-to-end enterprise environment.
+* **Understand Architecture:** Map how infrastructure, applications, identity, authorization, and networks interact.
+* **Validate & Harden:** Implement security controls, run authorized assessments, remediate vulnerabilities, and improve defenses.
 
-2. Departments
+---
 
-Department          Employees          Responsibility
+## 👥 Organizational Structure & Roles
 
-Management          3                  Company administration
-
-IT                  7                  Infrastructure and technical support
-
-HR                  4                  Employee management
-
-Finance             3                  Financial operations
-
-Red teamer          10                 Test systems
-
-Blue Teamer         15                 Defend systems
-
-
-3. Required Systems
-
-Windows Server infrastructure
-
-Active Directory
-
-DNS and DHCP
-
-Employee computers
-
-Corporate website
-
-Employee portal
-
-HR management application
-
-Finance application
-
-IT helpdesk
-
-Database server
-
-File server
-
-Security monitoring system
-
-4. Project Objectives
-
-Build an enterprise environment from scratch.
-
-Understand how its infrastructure, applications, users, authentication, authorization and networks interact.
-
-Implement security controls, conduct authorized security assessments, identify vulnerabilities and improve the infrastructure.
+| Department | Headcount | Primary Responsibilities |
+| :--- | :---: | :--- |
+| **Management** | 3 | Company administration, policy sign-off, risk acceptance, budget & scope approvals |
+| **IT** | 7 | Windows Server/AD administration, DNS/DHCP, patching, helpdesk triage, backups |
+| **HR** | 4 | Employee lifecycle (onboarding/offboarding), roster changes, HR app administration |
+| **Finance** | 3 | Financial operations, accounting/ERP workflows, invoice & payroll approvals |
+| **Sales** | 8 | CRM/portal usage, customer quotes, primary targets for phishing & external app testing |
+| **Red Team** | 10 | Threat emulation, AD/privilege escalation testing, web app assessments, reporting |
+| **Blue Team** | 15 | SIEM/EDR monitoring, alert triage, incident containment, forensics, detection engineering |
+| **Total** | **50** | *Full simulated enterprise workforce* |
