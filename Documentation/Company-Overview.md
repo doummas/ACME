@@ -2,7 +2,7 @@
 
 > **Simulated Organization Profile**
 > * **Company Name:** ACME Corporation
-> * **Industry:** Technology
+> * **Industry:** Cybersecurity Services
 > * **Total Headcount:** 50 Simulated Employees
 > * **Core Departments:** Management, IT, HR, Finance, Sales, Red Team, Blue Team
 
