@@ -5,7 +5,7 @@
 - [ ] Phase 3: Virtualization setup
 - [ ] Phase 4: Windows Server
 - [ ] Phase 5: Active Directory
-- [X] Phase 6: Web development
+- [ ] Phase 6: Web development
 - [ ] Phase 7: Database integration
 - [ ] Phase 8: Enterprise security
 - [ ] Phase 9: Security monitoring
