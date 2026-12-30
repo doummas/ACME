@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Employee login</title>
+</head>
+<body id="login-page">
+    <main id="login-hero">
+        <h1 id="login-title">ACME EMPLOYEE PORTAL</h1>
+        <p id="login-intro">Secure Single Sign-On (SSO) access for internal staff,
+            engineering projects, and authorized contractors.
+        </p>
+    </main>
+    <section id="login-section">
+        <form action="" method="post">
+            <fieldset id="login-fieldset">
+                <legend id="login-legend">EMPLOYEE SSO LOGIN</legend>
+                <table id="login-table">
+                    <tr>
+                        <td><label for="employee-id" id="label-employee">Employee ID / Email</label></td>
+                        <td><input type="text" name="employee-id" id="employee-id" autocomplete="username" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="password" id="label-password">Password</label></td>
+                        <td><input type="password" name="password" id="password" autocomplete="current-password" required></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" name="remember" id="remember"><label for="remember">Remember me</label></td>
+                        <td><button type="button" id="forgot-button">Forgot password?</button></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><button type="submit" id="signin-button">Sign In</button></td>
+                    </tr>
+                </table>
+            </fieldset>
+        </form>
+        <fieldset id="notice-fieldset">
+            <legend id="notice-legend">SECURITY &amp; ACCESS NOTICE</legend>
+            <p>Authorized access only. All login attempts are logged and monitored.</p>
+            <p>Need help? <a href="contact.html" id="contact-link">Contact us</a></p>
+        </fieldset>
+    </section>
+</body>
+</html>
