@@ -1,0 +1,7 @@
+1. Company name: ACME Corporation.
+2. Business activity: technology company.
+3. Number of simulated employees: 50.
+4. Departments: IT, HR, Finance, Sales, Management.
+5. Employee roles and responsibilities.
+6. Applications the company needs.
+7. Infrastructure the company needs.
