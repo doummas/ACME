@@ -2,188 +2,189 @@
 
 ## 1. Purpose and status
 
-This document defines the proposed physical arrangement of ACME Corporation's simulated headquarters in New York, USA. It is intended to guide the three office floor-plan backgrounds and the physical view in Cisco Packet Tracer. It is not a construction drawing and does not define final room dimensions, building code requirements, or cable routes.
+This document defines the current physical layout baseline for ACME's fictional headquarters in New York, USA. It is intended to guide the floor-plan backgrounds and the physical view in Cisco Packet Tracer. It is not a construction drawing and does not define building-code compliance, exact room dimensions, structural details, or final cable routes.
 
-The headquarters has **three floors** and **six departments**. The floor allocation totals 50 planned employees:
+**The approved headquarters has three floors.** The department allocation is 13 employees on Floor 1, 25 on Floor 2, and 12 on Floor 3, for a total of 50 employees.
 
-| Floor | Purpose | Department headcount |
-|---|---|---:|
-| Floor 1 | Administration | 13 |
-| Floor 2 | IT and Blue Team operations | 25 |
-| Floor 3 | Red Team operations and research | 12 |
-| **Total** | | **50** |
+| Floor | Main function | Departments | Employees |
+|---|---|---|---:|
+| 1 | Administration | Management, HR, Finance | 13 |
+| 2 | IT and defensive operations | IT & Infrastructure, Blue Team / SOC | 25 |
+| 3 | Offensive security and research | Red Team | 12 |
+| **Total** | | **Six departments** | **50** |
 
-Floor 1 and Floor 2 have been supplied as visual floor-plan references. Floor 3 is specified below; its final floor-plan image remains to be produced.
+The supplied Floor 1 and Floor 2 images are stored in `Network/Backgrounds/`. Floor 3 has a written room specification below; its final image remains to be created.
 
 ## 2. Design principles
 
-- Separate visitor/public areas from staff-only and restricted work areas.
-- Place departments according to their operational needs and confidentiality requirements.
-- Restrict physical access to server, network, research, and evidence-storage rooms.
-- Keep the Blue Team SOC information away from visitor sightlines.
-- Isolate Red Team research equipment from normal business systems.
-- Maintain an evidence-handling process for physical and digital assessment material.
-- Remember that room separation does not create network separation; logical segmentation must be implemented separately.
+- Separate public/visitor spaces from staff-only and restricted areas.
+- Place teams according to operational needs and confidentiality.
+- Restrict server, network, research, and evidence-storage areas.
+- Prevent unauthorized visitors from seeing HR records, financial records, SOC displays, or engagement evidence.
+- Keep the Red Team Research Lab isolated from normal business systems.
+- Maintain documented ownership of equipment and physical access.
+- Treat physical separation and logical network segmentation as different controls.
 
 ## 3. Floor 1 — Administration (13 employees)
 
-The supplied Floor 1 image shows the Administration floor with the main entrance at the bottom, a central corridor, and a staircase marked UP.
+The supplied Floor 1 image shows the main entrance at the bottom, a central corridor, and an upward staircase.
 
-| Area | Planned users / purpose | Seats / count |
+| Area | Purpose | Planned seats |
 |---|---|---:|
 | Management offices | Director and management staff | 4 |
-| HR office | HR staff; includes restricted records cabinets | 5 |
+| HR office | HR staff and restricted personnel records cabinets | 5 |
 | Finance office | Finance staff | 4 |
 | Reception | Main entrance, visitor check-in, reception desk | Shared |
 | Meeting room | Internal meetings and client engagement briefings | Shared |
 | Employee common area | Breaks and informal collaboration | Shared |
-| Corridor and staircase | Circulation between rooms and floors | Not workstations |
+| Corridor and staircase | Circulation | Not workstations |
 | **Department workstations** | Management + HR + Finance | **13** |
 
 ### Floor 1 review notes
 
-- The image's workstation labels match the approved department headcounts: MGT-01 to MGT-04, HR-01 to HR-05, and FIN-01 to FIN-04.
-- HR records cabinets are appropriate for the personnel-record function; they should be locked and access-controlled.
-- Reception is the visitor entry point. Visitors should not be able to walk directly into HR, Finance, or other restricted areas.
-- The meeting room is shared space. Client visitors should be escorted and should not receive access to internal work areas by default.
-- The employee common area is not a separate department or network segment by itself.
+- Management labels MGT-01 through MGT-04 represent four workstations.
+- HR labels HR-01 through HR-05 represent five workstations; the records cabinets should be locked.
+- Finance labels FIN-01 through FIN-04 represent four workstations.
+- Reception is the visitor entry point. Visitors should not walk directly into restricted offices.
+- External visitors should be escorted to the meeting room and should not receive default access to staff areas.
+- The employee common area is shared space, not a separate department or network zone by itself.
 
 ## 4. Floor 2 — IT and Blue Team (25 employees)
 
-The supplied Floor 2 image shows the IT and Blue Team floor. It contains two staff areas, a restricted server room, a restricted network room, a central corridor, and an UP/DOWN stairwell.
+The supplied Floor 2 image shows the Blue Team / SOC and IT offices, a restricted server room, a restricted network room, a central corridor, and stair access.
 
-| Area | Planned users / purpose | Seats / count |
+| Area | Purpose | Planned seats |
 |---|---|---:|
+| Blue Team / SOC | Monitoring, alert triage, investigation, incident response | 16 |
 | IT & Infrastructure office | Network, systems, endpoint, database, and support staff | 9 |
-| Blue Team / SOC | Monitoring, alert triage, investigation, and incident response | 16 |
 | Server room | Restricted compute, storage, and service racks | No normal employee seating |
 | Network room | Restricted firewall, router, switching, and cabling equipment | No normal employee seating |
-| Corridor and stairs | Circulation between rooms and floors | Not workstations |
-| **Department workstations** | IT + Blue Team | **25** |
+| Corridor and stairs | Circulation | Not workstations |
+| **Department workstations** | Blue Team + IT | **25** |
 
-### Server room equipment groups shown in the image
+### Server room groups shown in the image
 
 - Applications / Active Directory.
 - Files / DNS.
 - Database.
-- DMZ web services.
-- SIEM / logs.
+- DMZ Web.
+- SIEM / Logs.
 - Backup.
 
-These labels describe service or equipment groups, not automatically separate physical security zones. The services must still be separated logically through VLANs, routing, firewall policy, host controls, and access permissions. A DMZ service may be physically hosted in the same secured server room while remaining in a separate network zone.
+These are logical service or equipment groups. They are not automatically separate physical security zones. A DMZ service may be physically housed in the same secured room while remaining logically separated by network design and policy.
 
 ### Network room equipment shown in the image
 
 - Firewall.
 - Edge router.
 - Core switches.
-- Management network connectivity.
+- Management-network infrastructure.
 
-**Diagram correction to consider:** “Management network” is a logical network, not a physical rack appliance. In a revised drawing, label the physical item as a management switch, management console, or management patching/rack equipment, and document the management network as a logical zone separately.
+**Label clarification:** A management network is a logical network, not a physical device. In the floor-plan image, the physical item labelled “Mgmt network” would be more accurately called a management switch, management console, or management rack equipment. The management network should be described in the logical network documentation.
 
 ### Floor 2 review notes
 
-- The image shows 16 Blue Team workstations and 9 IT workstations, matching the 25-person floor allocation.
-- The Blue Team SOC wall should be positioned so visitors and people in the corridor cannot see incident details.
-- The server room and network room should have restricted physical access and environmental controls appropriate to the lab.
-- Keep rack labels readable and maintain a device inventory, power plan, and backup plan as the lab grows.
+- The image labels Blue Team workstations BLUE-01 through BLUE-16 and IT workstations IT-01 through IT-09; this matches the 25-person allocation.
+- SOC displays should be positioned so visitors and corridor traffic cannot read incident details.
+- Server and network rooms should have restricted physical access.
+- Keep an equipment inventory, power plan, backup plan, and environmental monitoring notes as the lab grows.
 
-## 5. Floor 3 — Red Team (12 employees)
+## 5. Floor 3 — Red Team and research (12 employees)
 
-Floor 3 is reserved for the Red Team and its controlled assessment work. It must contain the following distinct spaces:
+Floor 3 is reserved for the Red Team. It must contain four distinct areas.
 
-| Area | Purpose | Planned seats / count |
+| Area | Purpose | Planned seats |
 |---|---|---:|
-| Red Team office / workstation area | Daily work for Red Team members, including the Red Team Lead and Senior Security Consultant | 12 |
-| Research lab | Isolated test systems, lab workstations, virtual targets, and controlled equipment | Shared lab space; not additional headcount |
-| Briefing room | Engagement kickoff, scope review, internal briefings, and report readouts | Shared meeting space |
-| Evidence store | Restricted physical storage for approved media and assessment evidence | No normal employee seating |
-| Corridor / stair access | Circulation to the floor | Not workstations |
+| Red Team office | Daily work for Red Team members, including the Red Team Lead and Senior Security Consultant | 12 |
+| Research Lab | Isolated test workstations, lab targets, virtualization hosts, and controlled equipment | Shared lab space; no additional headcount |
+| Briefing room | Engagement kickoff, scope review, internal briefings, and report presentations | Shared |
+| Evidence Store | Restricted physical storage for approved media and assessment evidence | No normal employee seating |
+| Corridor / stairs | Circulation | Not workstations |
 | **Department workstations** | Red Team | **12** |
 
 ### 5.1 Red Team office
 
-- Provide 12 assigned employee workstations.
-- Label devices consistently, for example `RED-01` through `RED-12`.
-- Include secure storage for work equipment where appropriate.
-- Keep ordinary office workstations distinct from isolated research targets.
+- Provide 12 assigned employee workstations, labelled RED-01 through RED-12.
+- Include the Red Team Lead and Senior Security Consultant within the 12-person count.
+- Keep normal office workstations distinct from isolated lab target systems.
+- Provide secure equipment storage and appropriate privacy for engagement work.
 
-### 5.2 Research lab
+### 5.2 Research Lab
 
 - Provide controlled lab benches or equipment positions for test systems.
-- Use dedicated virtualization hosts or lab devices as hardware capacity allows.
-- Keep lab targets and intentionally vulnerable systems on a separate, isolated research network.
-- Do not bridge research targets directly to the production or normal corporate network.
-- Default to no route from the research environment to production networks or the public internet. Any exception must be explicit, time-limited, and controlled through an approved gateway/firewall policy.
-- Restore snapshots or rebuild test systems after exercises.
+- Use virtualization hosts or dedicated lab devices as hardware capacity allows.
+- Place intentionally vulnerable targets on an isolated research network.
+- Do not bridge research targets directly to the normal corporate network.
+- Default to no route from vulnerable targets to production or public networks.
+- Allow any required connectivity only through an explicit, approved, monitored, and time-limited path.
+- Restore snapshots or rebuild target systems after exercises.
 
 ### 5.3 Briefing room
 
 Use the room for:
 - Engagement kickoff and scope confirmation.
 - Rules of Engagement review.
-- Internal test planning.
+- Internal assessment planning.
 - Technical finding and report readouts.
 - Lessons-learned meetings.
 
-Client or external visitors must be escorted. The briefing room must not provide direct physical access to the research lab or evidence store.
+Visitors must be escorted. The briefing room must not provide uncontrolled physical access to the Research Lab or Evidence Store.
 
-### 5.4 Evidence store
+### 5.4 Evidence Store
 
-The Evidence Store is a restricted physical room for approved assessment material. It may contain locked cabinets or safes for removable media and paper records, plus a controlled digital evidence repository hosted on the appropriate restricted infrastructure.
+The Evidence Store is a restricted physical area for approved assessment material. It may contain locked cabinets or safes for removable media and paper records, alongside a controlled digital evidence repository hosted on restricted infrastructure.
 
 Requirements:
 - Access only for assigned engagement personnel and designated evidence custodians.
 - Record who accessed or handled evidence, when, why, and what was transferred.
-- Use encrypted storage for digital evidence where supported.
-- Keep a chain-of-custody record for collected items.
-- Use synthetic evidence in the learning lab unless real data is explicitly authorized and properly protected.
-- Do not place credentials, private keys, or unrestricted client data in public GitHub files.
-- Retain evidence only for the documented period, then securely dispose of test copies according to the lab procedure.
+- Use encrypted digital storage where supported.
+- Maintain chain-of-custody records for collected items.
+- Use synthetic evidence in the learning lab.
+- Never commit credentials, private keys, or confidential evidence to the public repository.
+- Define retention and secure disposal procedures.
+- Keep evidence access distinct from general Red Team office access.
 
-## 6. Physical access and safety controls
+## 6. Physical access controls
 
-- Reception is the normal visitor entry point.
-- Visitors should be escorted beyond public/meeting areas.
-- HR and Finance records areas require department-based access controls.
-- Server and network rooms require restricted IT access.
-- Floor 3 should have restricted access for Red Team personnel and explicitly approved visitors.
-- The Research Lab and Evidence Store should have separate access permissions; access to the Red Team office does not automatically grant access to either room.
-- Blue Team SOC displays and security incident information should not be visible to unauthorized visitors.
-- Protect paper files and removable media as well as digital systems.
+| Area | Expected access |
+|---|---|
+| Reception and common area | Employees and visitors; visitor check-in applies |
+| Management offices | Management and approved visitors |
+| HR office | Authorized HR staff and approved support personnel |
+| Finance office | Authorized Finance staff and approved support personnel |
+| IT office | IT staff and approved personnel |
+| SOC | Blue Team / SOC and explicitly approved support personnel |
+| Server room | Designated IT administrators and approved escorts |
+| Network room | Network Administrator and designated IT personnel |
+| Red Team office | Red Team members and approved visitors |
+| Research Lab | Assigned Red Team personnel and explicitly approved lab support |
+| Briefing room | Participants for the scheduled meeting |
+| Evidence Store | Assigned engagement personnel and designated evidence custodians |
 
-## 7. Physical layout versus logical network segmentation
+## 7. Physical layout versus network segmentation
 
-Physical floor placement and logical network segmentation are separate design concerns.
+A floor, room, door, or desk does not create a network boundary. Logical separation must be implemented through switches, VLANs or equivalent segmentation, routing, firewall rules, wireless configuration, host controls, identity permissions, and application authorization.
 
 Examples:
-- HR and Finance are on Floor 1 but should have separate access policies and may use separate VLANs.
-- IT and Blue Team are on Floor 2 but should not automatically share unrestricted network access.
-- Red Team is on Floor 3, but its office, research lab, and evidence store need distinct logical access controls.
-- A server rack located on Floor 2 may host services in several logically separated network zones.
-
-VLANs, routing, firewall rules, host controls, identity permissions, and application authorization enforce the logical boundaries. A floor plan alone does not.
+- HR and Finance share Floor 1 but must have appropriately restricted access to each other's data.
+- IT and Blue Team share Floor 2 but should not have unrestricted access to each other's workstations or systems.
+- Red Team office, Research Lab, and Evidence Store share Floor 3 but require different access policies and network paths.
+- The server room can contain services from several logical zones if the network and host security controls enforce the separation.
 
 ## 8. Cisco Packet Tracer representation
 
-Maintain three separate physical floor-plan backgrounds:
-
+Use separate physical backgrounds:
 - `Floor-1-Administration.png`
 - `Floor-2-IT-Blue-Team.png`
-- `Floor-3-Red-Team.png`
+- `Floor-3-Red-Team.png` (planned; not yet supplied)
 
-Place actual Packet Tracer devices and links over the floor-plan backgrounds where the Packet Tracer version supports it. The images are visual guides only: they do not create real routers, switches, servers, wireless access points, cables, VLANs, or connectivity.
-
-Also maintain a separate logical network topology diagram. Do not use the floor-plan image as a substitute for the logical network diagram.
+Place actual Packet Tracer devices and links over the floor backgrounds. Maintain separate logical topology diagrams showing routing, VLANs, gateways, and security boundaries. The background image is visual only; it does not create working devices, cables, VLANs, or connectivity.
 
 ## 9. Open decisions
 
-- Exact room dimensions and scale.
-- Final Floor 3 room proportions and workstation placement.
-- Number and location of printers and wireless access points.
-- Cable pathways, patch panels, and network outlets.
-- Physical access-control method for restricted rooms.
-- Environmental, UPS, and cooling requirements for server and network rooms.
-- Final device inventory and rack layout.
-
-These decisions should be completed as the Packet Tracer and infrastructure design develops.
+- Exact room dimensions and the final Floor 3 drawing.
+- Number and placement of access points, printers, and network outlets.
+- Cable routes and floor distribution points.
+- Physical access-control mechanism.
+- Rack layout, power, and environmental controls.
+- Whether the network room on Floor 2 acts as the main distribution frame for all floors.

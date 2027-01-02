@@ -2,9 +2,9 @@
 
 ## 1. Purpose and architecture
 
-This document defines the web applications planned for ACME Corporation. They support employee services, IT operations, business administration, client engagements, and security operations.
+This document defines the applications planned for ACME. They support employee services, IT operations, management, finance, client engagements, and security operations.
 
-The applications will be built progressively. The initial implementation may use one Django project with separate application modules and shared identity, authorization, and audit components. Split services only when there is a clear technical or operational reason.
+The applications will be built progressively. The first implementation may use one Django project with separate application modules and shared identity, authorization, audit, and common UI components. Do not split them into microservices until there is a clear technical or operational reason.
 
 The `.test` hostnames below are illustrative names for a private lab DNS zone. They are not public production domains.
 
@@ -17,14 +17,14 @@ The `.test` hostnames below are illustrative names for a private lab DNS zone. T
 | IT Helpdesk | `helpdesk.acme.test` | Employees, IT, approved responders | Tickets and service requests |
 | Administrator Portal | `admin.acme.test` | Specifically authorized administrators | Restricted application and account administration |
 | HR Management | `hr.acme.test` | HR and employee self-service | Employee records and HR workflows |
-| Finance System | `finance.acme.test` | Finance and approved management | Budgets, expenses, invoices, and reports |
-| Client & Engagement Management | `engagements.acme.test` | Management and assigned engagement staff | Clients, assessment scope, schedules, and deliverables |
-| IT Asset Management | `assets.acme.test` | IT and approved asset owners | Hardware, software, and assignments |
+| Finance System | `finance.acme.test` | Finance and approved Management | Budgets, expenses, invoices, and reports |
+| Client & Engagement Management | `engagements.acme.test` | Management and assigned engagement staff | Clients, authorization, scope, schedules, and deliverables |
+| IT Asset Management | `assets.acme.test` | IT and approved asset owners | Hardware, software, assignment, and maintenance |
 | Internal Knowledge Base | `wiki.acme.test` | All employees; designated editors | Internal guides, procedures, and policies |
 | Security Operations Portal | `soc.acme.test` | Blue Team and approved responders | Alerts, incidents, investigations, and remediation |
 | Database Administration Console | `db-admin.acme.test` | DBA and approved IT staff | Database operations, backups, and monitoring |
 
-The Corporate Website is the only application planned for public-facing access. Internal applications should remain on the internal network or be available only through an explicitly designed secure remote-access path. The Database Administration Console must be restricted to the management network or an approved administrative workstation.
+The Corporate Website is the only application planned for public-facing access. Internal applications remain on the internal network or use a separately designed secure remote-access path. The Database Administration Console must be restricted to a management network or approved administrative workstation.
 
 ## 3. Employee Portal
 
@@ -39,9 +39,9 @@ Planned functions:
 - HR self-service such as leave requests and permitted profile updates.
 - Access to published internal documentation.
 
-Employees should only update fields that the business permits them to manage. Changes to sensitive identity or employment information require an approved workflow.
+Employees may update only the fields they are authorized to manage. Sensitive employment or identity changes require an approved workflow.
 
-## 4. IT Helpdesk and Service-Request System
+## 4. IT Helpdesk and service requests
 
 The Helpdesk allows employees to request support and track progress.
 
@@ -61,124 +61,128 @@ The Helpdesk allows employees to request support and track progress.
 3. The ticket enters the appropriate queue.
 4. An authorized technician or responder accepts or assigns the ticket.
 5. The assignee records updates and may request additional information.
-6. The resolution and relevant actions are documented.
-7. The ticket is closed according to the workflow; the history is retained.
+6. Resolution and relevant actions are documented.
+7. The ticket is closed according to workflow; history is retained.
 
 Employees normally see only their own tickets. IT staff manage tickets in their queue. Security incident tickets are restricted to approved responders. Access requests must be approved by the relevant resource owner; submitting a ticket must not automatically grant access.
 
 ## 5. Administrator Portal
 
-The Administrator Portal is a restricted management interface, not a general-purpose superuser page.
+The Administrator Portal is restricted to specifically authorized personnel.
 
 Planned functions:
-- Manage application accounts and role assignments within the administrator's responsibility.
-- Enable, disable, and review application accounts.
-- Manage approved department and application settings.
-- Review access requests and approval status.
-- View administrative audit events.
-- Review application health information.
+- Application user and role management.
+- Account status and lifecycle administration.
+- Permission and group mapping review.
+- Configuration management for approved application settings.
+- Administrative audit history.
+- Access review workflows.
 
-Administrators have scoped responsibilities. A Finance application administrator must not automatically gain HR access, and an IT platform administrator must not automatically read all business records. High-impact operations should be logged and may require reauthentication or approval.
+It must not become a universal superuser interface. Separate roles should be used for application administration, identity administration, network administration, and database operations.
 
-## 6. HR Management System
+## 6. HR Management
 
 Planned functions:
-- Employee records and department assignments.
-- Recruitment records.
-- Onboarding and offboarding workflows.
+- Synthetic employee records.
+- Department and job-role assignments.
+- Recruitment and onboarding records.
+- Offboarding and account lifecycle requests.
 - Leave requests and approvals.
-- Employee document management.
-- Employee self-service for approved fields.
+- Restricted employee document references.
 
-HR information is sensitive. Access is restricted to HR roles and explicitly approved business functions.
+HR staff manage HR workflows. IT implements technical account provisioning and deprovisioning through an approved process.
 
 ## 7. Finance System
 
 Planned functions:
-- Budgets and financial records.
-- Expense submissions and approvals.
-- Invoices and payment tracking.
-- Financial reports for authorized management.
+- Synthetic budgets and cost centers.
+- Invoices and expenses.
+- Approval workflows.
+- Financial reports.
+- Engagement billing references where required.
 
-Access is limited to Finance and specifically approved management roles. Technical maintenance access does not automatically authorize viewing business records.
+Financial records are limited to authorized Finance roles and specifically approved Management access. Technical administrators do not receive automatic business-data access.
 
 ## 8. Client & Engagement Management
 
-Management uses this application to coordinate client relationships, engagement planning, approvals, schedules, and deliverables.
+This application supports the cybersecurity services workflow. It is managed by Management and used by assigned engagement staff.
 
-Planned functions:
-- Client organization and contact records.
-- Engagement creation and status tracking.
-- Written authorization and Rules of Engagement references.
-- Target scope, exclusions, dates, and emergency contacts.
-- Assigned consultants and engagement responsibilities.
-- Deliverable, report, and evidence references.
-- Remediation follow-up and retest tracking.
-- Evidence inventory metadata and chain-of-custody references.
+Planned records:
+- Fictional client organizations and contacts.
+- Written authorization references.
+- Rules of Engagement.
+- Approved targets, exclusions, test accounts, dates, and test windows.
+- Assigned team members.
+- Engagement status and milestones.
+- Findings and remediation status.
+- Report and deliverable references.
 
-Client and assessment data is confidential. Access is restricted to Management and staff assigned to the relevant engagement. Red Team members may access only approved scope and evidence. Finance may access billing-related fields where needed, not full technical assessment evidence. Evidence files should be stored in a restricted digital repository, not as unrestricted application attachments.
+Red Team members can access only their assigned engagements. Management can approve the business and authorization process without automatically receiving unrestricted technical evidence.
 
 ## 9. IT Asset Management
 
 Planned functions:
-- Inventory of computers, laptops, servers, network devices, and software.
-- Asset assignment to employees or departments.
-- Purchase, warranty, and lifecycle data.
-- Maintenance and repair history.
-- Asset status and ownership.
+- Hardware and network-device inventory.
+- Software and license inventory.
+- Device ownership and assignment.
+- Maintenance and lifecycle records.
+- Location and floor references.
+- Asset criticality and support status.
 
 ## 10. Internal Knowledge Base
 
 Planned functions:
-- Employee guides and company procedures.
-- IT support and troubleshooting instructions.
+- Employee guides.
+- IT procedures.
 - Network and system documentation.
-- Security policies and incident procedures.
-- Approved engagement templates and reporting standards.
+- Security policies.
+- Troubleshooting instructions.
+- Approved lessons learned.
 
-All employees may read published general documentation. Editing rights are assigned to designated content owners.
+Only designated editors may publish or modify official procedures.
 
 ## 11. Security Operations Portal
 
 Planned functions:
-- Security incident reporting.
-- Alert and incident tracking.
-- Investigation notes and evidence references.
-- Vulnerability and remediation tracking.
-- Incident status and ownership.
-- Security metrics and reports.
+- Security alert tracking.
+- Incident records and timelines.
+- Investigation assignments.
+- Evidence references.
+- Containment and remediation tasks.
+- Detection notes and lessons learned.
 
-Blue Team members manage operational alerts and investigations. Red Team members may submit findings from approved engagements but do not receive unrestricted access to defensive alert data. Management receives approved summaries rather than unrestricted investigation details.
+Blue Team access is based on operational role. Access to business records or Evidence Store contents requires a documented incident need and approval where required.
 
 ## 12. Database Administration Console
 
-This is a restricted administrative interface for database platform operations, not unrestricted browsing of all business data.
+The console is a restricted technical interface for the Database Administrator and approved IT staff. It supports database health, users, permissions, backups, restoration, and performance. It must not provide unrestricted browsing of all business records by default.
 
-Planned functions:
-- Database health and availability.
-- Database accounts and permission administration.
-- Backup and restore status.
-- Performance and capacity monitoring.
-- Maintenance records and administrative audit history.
+## 13. Authentication, authorization, and audit
 
-Only the Database Administrator and specifically approved IT staff may use it. Administrative access does not imply routine permission to view application records.
+- Begin with application-level authentication during early development.
+- Integrate with Active Directory or an appropriate identity provider after the directory environment is operational.
+- Enforce authorization server-side for every sensitive operation.
+- Use role-based access plus record ownership, assignment, approval, and scope checks.
+- Protect sessions and use TLS for deployed lab services.
+- Log sensitive actions without recording passwords, tokens, or unnecessary personal data.
+- Test with accounts from different departments and verify both allowed and denied behavior.
 
-## 13. Shared technical and security requirements
+## 14. Evidence and file handling
 
-- Enforce authentication and authorization server-side.
-- Use application roles and resource-level checks; do not rely on hidden UI elements.
-- Keep internal applications private.
-- Use TLS for deployed lab services when configured.
-- Validate inputs and handle errors safely.
-- Use separate, least-privileged database service accounts.
-- Log privileged and security-sensitive actions without recording secrets.
-- Use synthetic employee, client, and financial data.
-- Add tests for permissions and important workflows.
-- Keep intentionally vulnerable research copies isolated from the normal enterprise environment.
-- Apply retention, encryption, and access logging to digital assessment evidence.
+Raw assessment evidence should reside in a restricted evidence repository or storage service, not a general employee file share. The applications may store evidence metadata and references: engagement ID, evidence ID, collector, time, hash, classification, location, and custody events.
 
-## 14. Development approach and status
+## 15. Development order
 
-A sensible initial order is Corporate Website, Employee Portal, Helpdesk, and Administrator Portal, followed by HR, Asset Management, Knowledge Base, Finance, Client & Engagement Management, Security Operations, and the Database Administration Console.
+1. Corporate Website.
+2. Employee Portal.
+3. IT Helpdesk.
+4. Administrator Portal.
+5. HR Management.
+6. Finance System.
+7. Client & Engagement Management.
+8. IT Asset Management.
+9. Internal Knowledge Base.
+10. Security Operations Portal.
+11. Database Administration Console.
 
-The application list is a plan. No application should be marked implemented until its code, tests, deployment notes, and documentation exist.
+No application should be marked implemented until code, tests, deployment notes, and documentation exist.

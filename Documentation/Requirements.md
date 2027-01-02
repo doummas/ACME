@@ -2,158 +2,160 @@
 
 ## 1. Purpose and status
 
-This document records what ACME needs from its people, business processes, applications, office, and IT environment. It is a requirements baseline, not evidence that a feature has already been implemented. All identities and business records in the lab must be synthetic.
+This document describes what the simulated company needs from its people, business processes, applications, facilities, and IT environment. It is a requirements baseline, not proof that a feature has been implemented. All identities, client records, financial records, and test evidence must be synthetic.
 
-## 2. Organizational requirements
+## 2. Organizational baseline
 
-ACME has 50 planned employees across six departments:
+ACME has 50 planned employees across six departments.
 
 | Department | Planned headcount | Primary requirement |
 |---|---:|---|
-| Management | 4 | Company oversight, client relationships, engagement approvals, and reporting |
-| IT & Infrastructure | 9 | Secure operation of networks, servers, endpoints, databases, and support services |
+| Management | 4 | Governance, client relationships, engagement authorization, approvals, and reporting |
+| IT & Infrastructure | 9 | Secure and reliable operation of networks, servers, endpoints, identity services, databases, and support |
 | HR | 5 | Confidential employee records and employee lifecycle workflows |
 | Finance | 4 | Controlled financial records, budgets, invoices, expenses, and approvals |
-| Red Team | 12 | Authorized assessment planning, execution, research, evidence handling, and reporting |
-| Blue Team / SOC | 16 | Monitoring, alert triage, incident investigation, and defensive improvement |
+| Red Team | 12 | Authorized assessment planning, research, execution records, evidence handling, and reporting |
+| Blue Team / SOC | 16 | Monitoring, alert triage, incident investigation, response, and defensive improvement |
 | **Total** | **50** | |
 
-## 3. Department missions and requirements
+## 3. Department requirements
 
 ### Management
-- Review business and operational reports.
-- Maintain client organization and contact records.
+- Maintain synthetic client organization and contact records.
 - Coordinate proposals, engagements, schedules, and deliverables.
-- Approve written authorization, Rules of Engagement, target scope, test windows, and resource allocation.
-- Review engagement status and approved summaries without unrestricted technical evidence or administrator rights by default.
+- Approve written authorization, Rules of Engagement, target scope, dates, test windows, and resource allocation.
+- Review business reports and approved engagement summaries.
+- Do not receive unrestricted technical evidence or infrastructure administrator rights by default.
 
 ### IT & Infrastructure
-- Operate network devices, VLANs, routing, firewalls, DNS, and DHCP.
-- Administer Windows Server, Active Directory, endpoints, and file services.
+- Operate network devices, VLANs or equivalent segments, routing, firewalling, DNS, and DHCP.
+- Administer Windows Server, Active Directory, endpoints, file services, and infrastructure accounts.
 - Provide helpdesk and endpoint support.
-- Operate database platforms, backups, and recovery.
-- Manage infrastructure configuration and change records.
-- Use separate privileged accounts and restrict access to business data according to role.
+- Operate database services, backup, and recovery.
+- Maintain asset inventory, configuration records, and change history.
+- Separate technical service administration from access to business-record contents where practical.
 
 ### HR
 - Maintain employee records and department assignments.
 - Manage recruitment, onboarding, offboarding, and leave requests.
-- Control access to confidential personnel records.
-- Coordinate account lifecycle requests with IT; HR approval does not itself perform technical account provisioning.
+- Restrict confidential personnel records to authorized HR roles.
+- Coordinate account lifecycle requests with IT; HR approval does not itself create or change technical accounts.
 
 ### Finance
 - Maintain budgets, invoices, expenses, and accounting records.
 - Submit and approve financial workflows according to assigned responsibility.
 - Produce approved financial reports.
-- Restrict financial records to authorized Finance staff and specifically approved Management roles.
+- Restrict financial information to Finance and explicitly approved Management roles.
 
 ### Red Team
-- Receive written authorization and approved engagement scope before testing.
-- Record targets, exclusions, test accounts, methods, dates, emergency contacts, and Rules of Engagement.
-- Conduct web, API, network, and Active Directory assessments within approved scope.
-- Use the isolated Floor 3 Research Lab for controlled testing.
-- Store evidence in the restricted Evidence Store and limit access to assigned engagement personnel.
+- Require written authorization and approved scope before any assessment.
+- Record targets, exclusions, test accounts, permitted methods, dates, emergency contacts, and Rules of Engagement.
+- Conduct web, API, network, and Active Directory assessments only within approved scope.
+- Use the isolated Floor 3 Research Lab for lab targets and controlled simulations.
+- Store evidence securely and limit access to assigned engagement personnel.
 - Produce reproducible findings and remediation guidance.
-- Avoid destructive activity and unnecessary access to real or unrelated data.
+- Avoid destructive testing and unnecessary access to real or unrelated data.
 
 ### Blue Team / SOC
-- Monitor endpoint, identity, network, and application telemetry.
-- Triage alerts and manage incidents.
-- Maintain investigation notes and evidence references.
-- Track vulnerabilities and remediation tasks.
-- Develop and improve detection coverage.
-- Access business information only when needed for an approved investigation.
+- Collect and review approved endpoint, identity, network, and application telemetry.
+- Triage and investigate security alerts.
+- Coordinate containment and recovery with IT.
+- Maintain incident records, timelines, evidence references, and remediation tracking.
+- Improve detection coverage and document lessons learned.
+- Access confidential business data only when required for an approved incident investigation.
 
 ## 4. Physical office requirements
 
-The headquarters has three floors:
+The headquarters is planned as a three-floor building.
 
-| Floor | Areas | Employees |
+| Floor | Required areas | Employees |
 |---|---|---:|
-| 1 — Administration | Management, HR, Finance, reception, meeting room, employee common area | 13 |
-| 2 — IT and Blue Team | IT & Infrastructure, Blue Team / SOC, server room, network room | 25 |
-| 3 — Red Team | Red Team office, isolated research lab, briefing room, secure evidence store | 12 |
-| **Total** | | **50** |
+| Floor 1 — Administration | Management offices, HR office, Finance office, reception, meeting room, common area | 13 |
+| Floor 2 — IT & Blue Team | IT office, Blue Team / SOC, restricted server room, restricted network room | 25 |
+| Floor 3 — Red Team | Red Team office, isolated Research Lab, briefing room, restricted Evidence Store | 12 |
 
 Physical access requirements:
-- Visitors enter through Floor 1 reception and are escorted into non-public areas.
-- HR and Finance records are protected from unauthorized access.
-- Server and network rooms on Floor 2 are restricted to approved IT staff.
-- The Floor 2 SOC must protect screens and incident information from visitor visibility.
-- Floor 3 access is restricted to Red Team staff and approved visitors.
-- The Research Lab and Evidence Store require separate access controls.
-- The Evidence Store requires access records and evidence custody procedures.
+- Reception is the normal visitor entry point.
+- Visitors must be escorted beyond public and meeting areas.
+- HR and Finance records areas require restricted access.
+- Server and network rooms require authorized IT access.
+- The SOC must be protected from unauthorized viewing.
+- Research Lab and Evidence Store access must be separately controlled.
+- Physical room allocation must not be treated as a substitute for network segmentation.
 
-## 5. Application requirements
+## 5. Network and infrastructure requirements
 
-The planned application suite is described in `Internal-Applications.md`.
+- Support all six departments and three floors.
+- Provide a documented IP addressing and subnetting plan after study and validation.
+- Use managed switching and VLANs or equivalent logical segmentation where justified.
+- Provide routing between approved segments only.
+- Apply default-deny or restrictive inter-zone policies where practical.
+- Provide DNS and DHCP for the lab.
+- Provide a firewall/gateway and a DMZ only for services that require simulated public access.
+- Separate user, server, management, database, monitoring, guest, research, and evidence functions as justified by the final design.
+- Provide wired connectivity to employee workstations and appropriately secured wireless access if included.
+- Document the physical network room, any floor distribution points, cabling routes, port assignments, and device ownership.
 
-| Application | Main requirement | Primary users |
-|---|---|---|
-| Corporate Website | Public company information and contact details | External visitors in the simulation |
-| Employee Portal | Employee dashboard, self-service, and internal links | All employees |
-| IT Helpdesk | Tickets, support requests, and access requests | Employees and IT |
-| Administrator Portal | Restricted application administration | Specifically authorized administrators |
-| HR Management | Employee records and HR workflows | HR and permitted employees |
-| Finance System | Financial records and workflows | Finance and approved Management |
-| Client & Engagement Management | Client records, authorization, scope, schedules, and deliverables | Management and assigned engagement staff |
-| IT Asset Management | Hardware, software, ownership, and maintenance inventory | IT and approved asset owners |
-| Internal Knowledge Base | Procedures, guides, and policies | All employees; designated editors |
-| Security Operations Portal | Alerts, incidents, investigations, and remediation | Blue Team and approved responders |
-| Database Administration Console | Database platform operations and monitoring | DBA and approved IT staff |
+## 6. Application requirements
 
-The corporate website is the only application planned for public-facing access. Internal applications must remain private or use a separately designed and secured remote-access method.
+The planned applications are:
 
-## 6. Infrastructure requirements
+1. Corporate Website.
+2. Employee Portal.
+3. IT Helpdesk and Service Requests.
+4. Administrator Portal.
+5. HR Management.
+6. Finance System.
+7. Client & Engagement Management.
+8. IT Asset Management.
+9. Internal Knowledge Base.
+10. Security Operations Portal.
+11. Database Administration Console.
 
-### Network
-- Document the physical three-floor and logical network designs separately.
-- Provide departmental user segments and protected service zones.
-- Control routing and inter-segment traffic.
-- Provide DNS and DHCP services.
-- Define firewall and ACL policies.
-- Use a DMZ only for services requiring an explicitly designed public-facing path.
-- Isolate the Red Team Research Lab from normal enterprise systems by default.
-- Place evidence services in a restricted zone with controlled access.
+The Corporate Website is the only application planned for public-facing access. Internal applications must remain private or use a separately designed secure remote-access path. Each application must enforce server-side authorization, protect sensitive records, and log important actions.
 
-### Windows and identity
-- Windows Server and Active Directory Domain Services.
-- Domain users, security groups, and Organizational Units.
-- Group Policy and workstation configuration.
-- Separate privileged accounts.
-- Document account provisioning, changes, and deprovisioning.
+## 7. Identity and access requirements
 
-### Applications and data
-- Web application hosting.
-- Relational database services.
-- Application-specific service accounts.
-- Backup and restore procedures.
-- Internal name resolution and TLS for lab services when implemented.
-- Evidence references, access logs, and retention rules for assessment materials.
+- Use a unique synthetic account for each simulated employee.
+- Define department and job-function groups.
+- Keep standard user accounts separate from privileged administrative accounts.
+- Grant application permissions based on role, record ownership, assignment, approval, and operational need.
+- Review access after department or role changes and disable accounts during offboarding.
+- Use MFA where supported by the selected lab services.
+- Log privileged operations, permission changes, approvals, and access to restricted records.
 
-### Security operations
-- Relevant Windows and application event logs.
-- Endpoint telemetry where appropriate.
-- Centralized log collection and analysis.
-- Alert and incident workflows.
-- Vulnerability and remediation tracking.
-- Evidence handling and chain-of-custody records.
+## 8. Data and evidence requirements
 
-## 7. Non-functional requirements
+- Use synthetic employee, client, financial, and security data.
+- Classify HR, Finance, client, engagement, incident, and assessment evidence as restricted.
+- Store evidence bytes in a restricted repository or storage location; store only necessary metadata and references in application databases.
+- Record evidence identifier, engagement, collector, timestamp, source, hash, storage location, access history, and retention status.
+- Protect backups and test restoration.
+- Do not commit secrets or real personal/confidential information to Git.
 
-- **Security:** enforce authorization server-side and apply least privilege.
-- **Privacy:** use synthetic employee, client, and financial data.
-- **Auditability:** record important authentication, authorization, administrative, and business actions.
-- **Reliability:** document backup and restoration for important services.
-- **Maintainability:** keep architecture, configuration, and decisions documented.
-- **Testability:** provide representative test accounts and repeatable verification steps.
-- **Isolation:** prevent intentionally vulnerable research systems from reaching normal enterprise systems or public networks unintentionally.
-- **Evidence integrity:** protect evidence from unauthorized modification and document who handled it.
+## 9. Security monitoring requirements
 
-## 8. Out of scope for the initial build
+- Collect relevant Windows, identity, network, application, and database events.
+- Use Sysmon where appropriate for endpoint telemetry.
+- Centralize selected logs for analysis.
+- Record alert ownership, severity, investigation status, and remediation.
+- Ensure monitoring access does not automatically grant unrestricted access to underlying business records or evidence contents.
 
-- A real public company network or production client environment.
-- Real employee, customer, or client data.
+## 10. Non-functional requirements
+
+- Security: least privilege, segmentation, secure defaults, and server-side authorization.
+- Privacy: synthetic data and data minimization.
+- Auditability: traceable access and administrative activity.
+- Reliability: documented backups and tested restoration.
+- Maintainability: versioned configuration and architecture documentation.
+- Testability: repeatable lab exercises and validation steps.
+- Isolation: vulnerable targets must not unintentionally reach normal enterprise or public networks.
+- Evidence integrity: access control, hashing, retention, and chain-of-custody records.
+
+## 11. Out of scope for the initial build
+
+- A real production company network or real client environment.
+- Real employee or customer information.
 - Public exposure of internal applications.
-- Uncontrolled red-team activity outside the isolated lab.
+- Uncontrolled testing outside approved scope.
 - Final VLAN IDs, IP ranges, device models, and firewall rules before the networking study and Packet Tracer validation are complete.

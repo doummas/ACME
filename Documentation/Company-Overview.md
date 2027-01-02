@@ -1,26 +1,24 @@
 # ACME Corporation — Company Overview
 
-## 1. Purpose
+## 1. Purpose and status
 
-This document defines the fictional organization that the ACME lab will simulate. It is the source of truth for the company's business purpose, departments, planned headcount, services, and high-level IT requirements.
+This document is the source of truth for ACME's fictional business purpose, department structure, planned employee count, services, headquarters, and high-level operating model. Other project documents must use the same organizational baseline.
+
+ACME is a simulated educational company, not a real service provider. All identities, client organizations, business records, engagements, and evidence used in the lab must be synthetic.
 
 ## 2. Company profile
-
-ACME Corporation is a fictional **cybersecurity services company**. It provides authorized security services to clients and operates its own internal enterprise IT environment.
 
 | Property | Definition |
 |---|---|
 | Company name | ACME Corporation |
 | Industry | Cybersecurity services |
-| Planned employees | 50 |
+| Planned workforce | 50 employees |
 | Departments | Management, IT & Infrastructure, HR, Finance, Red Team, Blue Team / SOC |
-| Services | Penetration testing, vulnerability assessment, red-team engagements, blue-team operations, monitoring, incident response, security consulting |
 | Headquarters | One simulated office in New York, USA |
 | Building | Three floors |
+| Services represented | Penetration testing, vulnerability assessment, red-team engagements, security monitoring, incident response, detection engineering, and security consulting |
 | Environment | Local virtualized educational enterprise lab |
-| Business data | Synthetic data only |
-
-ACME is a simulated company; it does not represent an operating service provider or real client engagements.
+| Data | Synthetic data only |
 
 ## 3. Organizational structure and headcount
 
@@ -34,141 +32,111 @@ ACME is a simulated company; it does not represent an operating service provider
 | Blue Team / SOC | 16 | Security monitoring, detection, investigation, incident response, and defensive improvement |
 | **Total** | **50** | |
 
-### 3.1 Additional roles included in the 50-person plan
+Client relationships, proposals, engagement coordination, written authorization records, schedules, and deliverable oversight are managed by Management. Finance is responsible for financial records and payment workflows.
 
-These eight roles are included in the department allocations above, not additional to the 50-person total.
+## 4. Designated roles included in the 50-person plan
 
-| Role | Department | Main responsibility |
+These roles are included in the department totals above; they do not increase the planned workforce beyond 50.
+
+| Role | Department | Responsibility |
 |---|---|---|
-| Director | Management | Leads the company and approves designated business decisions |
-| Network Administrator | IT | Manages network infrastructure and network services |
-| Database Administrator | IT | Operates database platforms, backups, recovery, and database permissions |
-| HR Manager | HR | Oversees HR operations and employee-record workflows |
-| Finance Manager | Finance | Oversees financial operations and approvals |
-| Red Team Lead | Red Team | Plans and supervises approved security assessments |
-| Senior Security Consultant | Red Team | Leads complex assessments and reviews technical findings |
-| Blue Team Lead | Blue Team | Oversees monitoring, detection, and incident response |
-
-## 4. Headquarters and floor allocation
-
-The simulated headquarters has three floors:
-
-| Floor | Areas | Employees |
-|---|---|---:|
-| Floor 1 — Administration | Management, HR, Finance, reception, meeting room, employee common area | 13 |
-| Floor 2 — IT and Blue Team | IT & Infrastructure, Blue Team / SOC, restricted server room, restricted network room | 25 |
-| Floor 3 — Red Team | Red Team office, isolated Research Lab, briefing room, secure Evidence Store | 12 |
-| **Total** | **Three floors, six departments** | **50** |
-
-The physical layout is described in `Physical-Office-Layout.md`. Floor-plan drawings are visual references; they do not define network segmentation.
+| Director | Management | Leads the company and approves designated business and engagement decisions |
+| Network Administrator | IT & Infrastructure | Maintains network devices, addressing, routing, switching, firewall policy, DNS, and DHCP |
+| Database Administrator | IT & Infrastructure | Operates database platforms, permissions, backups, recovery, and performance |
+| HR Manager | HR | Oversees employee records and HR workflows |
+| Finance Manager | Finance | Oversees financial operations, approvals, and reporting |
+| Red Team Lead | Red Team | Plans approved assessments, assigns work, and reviews findings |
+| Senior Security Consultant | Red Team | Leads assigned assessments and reviews technical findings and deliverables |
+| Blue Team Lead | Blue Team / SOC | Oversees monitoring, detection, incident handling, and defensive priorities |
 
 ## 5. Department responsibilities
 
-### Management
-- Set company priorities and approve business decisions.
-- Review company-level performance and operational reports.
-- Oversee client relationships and security engagements.
-- Approve engagement authorization, scope, and resource allocation.
+### Management — 4 employees
+- Set company priorities and oversee operations.
+- Maintain synthetic client organization and contact records.
+- Coordinate proposals, assessment schedules, deliverables, and client communications.
+- Approve written authorization, Rules of Engagement, target scope, test windows, and resource allocation.
+- Review operational and engagement summaries without automatically receiving unrestricted technical evidence or administrator privileges.
 
-### IT & Infrastructure
-- Operate networks, servers, endpoints, and internal services.
-- Administer DNS, DHCP, routing, switching, and firewall configurations.
-- Maintain Windows Server and Active Directory.
-- Provide technical support through the helpdesk.
-- Maintain database platforms and backup/recovery processes.
+### IT & Infrastructure — 9 employees
+- Operate networks, switches, routers, firewalls, DNS, DHCP, servers, and endpoints.
+- Administer Windows Server, Active Directory, file services, and infrastructure accounts.
+- Provide helpdesk and endpoint support.
+- Operate database platforms and backup/recovery services.
+- Maintain asset inventory, configuration records, and change history.
+- Keep technical administration separate from business-data ownership where practical.
 
-### HR
-- Maintain employee records and department information.
+### HR — 5 employees
+- Maintain synthetic employee records and department assignments.
 - Handle recruitment, onboarding, offboarding, and leave workflows.
-- Restrict sensitive personnel information to authorized HR roles.
+- Control access to restricted personnel information.
+- Coordinate account lifecycle requests with IT.
 
-### Finance
-- Maintain budgets, expense records, invoices, and financial reports.
-- Process approved financial workflows.
-- Protect financial information from unrelated technical and operational roles.
+### Finance — 4 employees
+- Maintain budgets, invoices, expenses, and accounting records.
+- Process financial workflows and approvals according to role.
+- Produce approved financial reports.
+- Restrict financial records to authorized Finance roles and specifically approved Management roles.
 
-### Red Team
-- Conduct penetration tests and vulnerability assessments only under written authorization.
-- Perform controlled adversary simulations within approved scope and time windows.
-- Record evidence, validate impact, and prepare technical findings.
+### Red Team — 12 employees
+- Conduct security assessments only with written authorization and a defined scope.
+- Assess web applications, APIs, networks, and Active Directory in approved environments.
+- Conduct controlled adversary simulations and vulnerability research.
+- Record methods, evidence, impact, and remediation guidance.
 - Use the isolated Floor 3 Research Lab for controlled testing.
-- Store assessment evidence in the restricted Evidence Store.
+- Protect assessment evidence in the restricted Evidence Store.
 
-### Blue Team
-- Monitor endpoint, identity, network, and application security events.
+### Blue Team / SOC — 16 employees
+- Monitor endpoint, identity, network, and application telemetry.
 - Triage alerts and investigate suspected incidents.
-- Coordinate incident response and remediation.
-- Improve logging, detection coverage, and defensive controls.
+- Coordinate containment and recovery with IT.
+- Maintain detection logic, incident records, and remediation tracking.
+- Improve security monitoring and defensive controls.
 
-## 6. Cybersecurity services represented in the simulation
+## 6. Headquarters and floor allocation
 
-- Web application and API security assessments.
-- Internal network and Active Directory assessments.
+| Floor | Name | Departments and spaces | Employees |
+|---|---|---|---:|
+| Floor 1 | Administration | Management, HR, Finance, reception, meeting room, employee common area | 13 |
+| Floor 2 | IT & Blue Team Operations | IT & Infrastructure, Blue Team / SOC, server room, network room | 25 |
+| Floor 3 | Red Team & Research | Red Team office, isolated Research Lab, briefing room, restricted Evidence Store | 12 |
+| **Total** | **Three floors** | **Six departments** | **50** |
+
+Refer to [`Physical-Office-Layout.md`](Physical-Office-Layout.md) for the room-level design and review of the supplied floor-plan images.
+
+## 7. Services represented in the lab
+
+- Web application and API security assessment.
+- Internal network and Active Directory assessment.
 - Vulnerability assessment and remediation validation.
 - Authorized red-team and adversary-emulation exercises.
 - Security monitoring and incident response.
 - Detection engineering and security consulting.
 
-Client administration, engagement planning, authorization records, schedules, deliverables, and follow-up are coordinated by Management through the Client & Engagement Management application. Finance maintains billing and financial records.
+## 8. Required enterprise capabilities
 
-## 7. Required enterprise systems
+- Segmented enterprise networking and controlled external access.
+- Windows Server, Active Directory, DNS, DHCP, file services, and endpoint management.
+- Employee and administrative web applications.
+- Database services with separate application identities.
+- Security telemetry, centralized logging, alerting, and incident workflows.
+- Isolated research infrastructure and restricted evidence handling.
+- Documented backup, restoration, and change-management processes.
 
-### Network and infrastructure
-- Routers, managed switches, VLANs, routing, ACLs, and firewalling.
-- DNS and DHCP services.
-- Internal network segments and a DMZ for approved public-facing services.
-- Virtualization hosts and virtual machines.
+## 9. Design principles
 
-### Windows and identity
-- Windows Server.
-- Active Directory Domain Services.
-- Domain users, security groups, Organizational Units, and Group Policy.
-- Employee workstations and file services.
-- Separate privileged accounts for administrative work where practical.
+1. Least privilege and separation of duties.
+2. Physical security and logical network segmentation are separate controls.
+3. Sensitive employee, financial, client, engagement, and incident information requires explicit authorization.
+4. Administrative activities must use controlled privileged accounts and be logged.
+5. Vulnerable research systems remain isolated from the normal enterprise environment by default.
+6. Evidence must be access-controlled and have documented custody.
+7. Use synthetic information throughout the public educational repository.
 
-### Applications and data
-- Corporate website and internal employee applications.
-- Application APIs and database services.
-- Client and engagement records.
-- IT asset inventory and internal knowledge base.
-- Helpdesk and service-request workflows.
-- Restricted assessment evidence storage.
+## 10. Open decisions
 
-### Security operations
-- Windows event logging and endpoint telemetry.
-- Centralized log collection and analysis.
-- Security alert and incident tracking.
-- Vulnerability and remediation records.
-- Evidence handling and custody records.
-
-## 8. Design principles
-
-1. **Least privilege:** users receive only the access necessary for their role.
-2. **Separation of duties:** approval, administration, security testing, and business-data ownership should not be unnecessarily combined.
-3. **Segmentation:** user, server, management, security-monitoring, DMZ, database, evidence, and research environments should have defined boundaries.
-4. **Accountability:** privileged and security-sensitive actions should be logged.
-5. **Privacy:** use synthetic records and limit access to HR, Finance, client, and security data.
-6. **Resilience:** document backup, restoration, and recovery procedures.
-7. **Safe research:** intentionally vulnerable copies remain isolated and are assessed only within written scope.
-8. **Evidence integrity:** assessment evidence is access-controlled and handled with documented custody.
-
-## 9. Project objectives
-
-- Design and build the three-floor enterprise network.
-- Learn and deploy virtualization, Windows Server, and Active Directory.
-- Develop internal business applications and APIs.
-- Integrate identity, authentication, and application authorization.
-- Implement database operations and data protection.
-- Build security monitoring and incident workflows.
-- Perform controlled web, infrastructure, and enterprise security assessments.
-- Document findings, remediate weaknesses, and retest.
-
-## 10. Assumptions and items to finalize
-
-- The company has one primary office in the simulated environment.
-- The initial deployment is local and virtualized.
-- Employee and client information is synthetic.
-- The three-floor employee allocation is 13 / 25 / 12.
-- VLAN IDs, subnets, firewall rules, server sizing, cabling, and device models will be set in the Network Architecture and implementation documents after the relevant learning and lab work.
-- The final identity-integration approach will be selected after the Active Directory environment is operational.
-- The Floor 3 drawing and final room dimensions remain to be completed.
+- Final room dimensions, building services, and furniture details.
+- Exact employee names and per-role assignments (use synthetic identities only).
+- Final device models, server sizing, VLAN IDs, IP ranges, and routing design.
+- Final identity-integration method for internal applications.
+- Floor 3 visual floor-plan background.

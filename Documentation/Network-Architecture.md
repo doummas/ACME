@@ -2,88 +2,98 @@
 
 ## 1. Purpose and status
 
-This document defines the logical network requirements for ACME's three-floor headquarters. It is a learning and design baseline, not a final configuration. VLAN IDs, IP ranges, device models, routing choices, port assignments, and firewall rules must be selected after the relevant networking topics have been studied and validated in Cisco Packet Tracer.
+This document defines the requirements and proposed logical design for ACME's enterprise network. It is a design baseline, not a final configuration. The final topology must be developed and validated through Cisco Packet Tracer exercises before implementation.
+
+Do not assign final VLAN IDs, IP subnets, routing protocols, device models, port mappings, or firewall rules until the relevant networking concepts have been studied and tested.
 
 ## 2. Design objectives
 
 The network should:
-- Support 50 simulated employees across six departments.
-- Reflect the three-floor physical office without confusing physical placement with logical segmentation.
-- Separate user, server, database, management, DMZ, security-monitoring, and research functions.
-- Support internal applications and controlled public-facing access to the corporate website if required.
-- Provide centralized DNS and DHCP where appropriate.
-- Allow required monitoring while limiting who can access security telemetry and evidence.
-- Keep the Red Team research lab isolated from normal corporate systems.
-- Remain small enough for a learner to build, test, document, and troubleshoot progressively.
+- Support 50 simulated employees across six departments and three floors.
+- Provide reliable wired connectivity and secured wireless connectivity if included.
+- Separate user, server, management, guest, DMZ, database, monitoring, research, and evidence functions where justified.
+- Support internal business applications and controlled public-facing services.
+- Centralize DNS and DHCP services for the lab.
+- Permit only required inter-zone traffic.
+- Allow security monitoring without granting unrestricted access to every system or record.
+- Isolate intentionally vulnerable research targets from normal corporate and public networks by default.
+- Be simple enough to build and troubleshoot progressively.
 
-## 3. Physical floor allocation
+## 3. Physical-to-logical mapping
 
-| Floor | Physical areas | Employees |
-|---|---|---:|
-| Floor 1 — Administration | Management, HR, Finance, reception, meeting room, employee common area | 13 |
-| Floor 2 — IT and Blue Team | IT & Infrastructure, Blue Team / SOC, server room, network room | 25 |
-| Floor 3 — Red Team | Red Team office, isolated research lab, briefing room, evidence store | 12 |
-| **Total** | **Three floors** | **50** |
+The three floors are physical locations. They do not determine the network boundaries by themselves.
 
-The physical floor placement is documented in `Physical-Office-Layout.md`.
+| Floor | Physical areas | Network considerations |
+|---|---|---|
+| Floor 1 | Management, HR, Finance, reception, meeting room, common area | Department user segments; visitor/guest connectivity separated from corporate access |
+| Floor 2 | IT, Blue Team / SOC, server room, network room | IT and SOC user segments; restricted management, server, monitoring, and infrastructure services |
+| Floor 3 | Red Team office, Research Lab, briefing room, Evidence Store | Red Team user segment; isolated research targets; restricted evidence storage; controlled briefing/visitor connectivity |
 
-## 4. Proposed logical network zones
+The Floor 2 network room is the proposed main network distribution point for the initial headquarters design. A final physical design should decide whether each floor needs an access switch or local distribution point, and how inter-floor cabling is represented.
 
-These are logical zones. They do not yet define final VLAN numbers or IP ranges.
+## 4. Proposed logical zones
 
-| Zone | Intended systems | Main purpose |
+These are functional zones, not final VLAN assignments.
+
+| Zone | Intended systems | Security purpose |
 |---|---|---|
 | Simulated Internet / external | External test client and simulated internet | Represents untrusted external networks |
-| DMZ | Corporate website or reverse proxy, if public-facing simulation is required | Separates public-facing services from internal systems |
-| Management user zone | Management workstations on Floor 1 | Restricts access to approved management services |
-| HR user zone | HR workstations on Floor 1 | Protects personnel workflows and records |
-| Finance user zone | Finance workstations on Floor 1 | Protects financial workflows and records |
-| IT user zone | IT workstations on Floor 2 | Supports infrastructure administration and helpdesk work |
-| Blue Team / SOC zone | SOC workstations on Floor 2 | Supports monitoring and incident response |
-| Red Team office zone | Red Team office workstations on Floor 3 | Supports approved assessment work |
-| Red Team research zone | Test systems, isolated virtual targets, research lab devices on Floor 3 | Isolates intentionally vulnerable and assessment targets |
-| Evidence zone | Restricted digital evidence repository and approved evidence-handling systems | Protects engagement evidence and chain-of-custody records |
-| Server zone | Application, file, identity, and internal infrastructure services in the Floor 2 server room | Hosts shared enterprise services |
-| Database zone | Database servers | Restricts database connections to approved applications and administrators |
-| Network management zone | Firewall, router, switch management interfaces and admin workstation access | Protects infrastructure management interfaces |
-| Security monitoring zone | SIEM/log collection and monitoring services | Protects security telemetry and log access |
-| Guest/visitor zone | Guest devices or meeting-room access, if implemented | Prevents visitor access to corporate systems |
+| DMZ | Public corporate website or reverse proxy, if required | Separates approved public-facing services from internal systems |
+| Management users | Management workstations | Restricts access to approved business and engagement functions |
+| IT users | IT workstations and support tools | Supports infrastructure administration and technical support |
+| HR users | HR workstations | Protects personnel records and HR workflows |
+| Finance users | Finance workstations | Protects financial records and workflows |
+| Red Team users | Red Team office workstations | Supports engagement work without automatically granting access to isolated targets or evidence |
+| Blue Team users | SOC analyst workstations | Supports monitoring and incident response |
+| Server network | Application, file, identity, and internal service hosts | Hosts services with restricted inbound access |
+| Database network | Database services | Limits database connections to approved applications and administrators |
+| Network management | Device-management interfaces and privileged admin workstations | Protects routers, switches, firewalls, DNS, and DHCP administration |
+| Security monitoring | SIEM/log collection and monitoring services | Protects telemetry and monitoring infrastructure |
+| Research lab management | Red Team lab administration and hypervisor management | Controls authorized operation of lab infrastructure |
+| Research targets | Intentionally vulnerable systems and test targets | Keeps vulnerable targets isolated from normal enterprise services |
+| Evidence storage | Digital evidence repository and related services | Restricts evidence access and preserves integrity |
+| Guest wireless | Guest devices, if Wi-Fi is included | Separates visitor access from corporate resources |
 
-Do not create one VLAN per room or application automatically. Use a separate segment when it has a clear security or operational reason and can be maintained.
+Do not create a separate network for every application unless there is a documented security or operational reason. Consolidate carefully while preserving meaningful boundaries.
 
-## 5. Initial topology concept
+## 5. High-level topology concept
 
 ```text
                          Simulated Internet
                                 |
                          [Edge Firewall]
                                 |
-                    +-----------+-----------+
-                    |                       |
-                  [DMZ]              [Core Switching]
-                    |                       |
-             Corporate Website       +-----+-------------------------+
-                                     |     |       |       |          |
-                                  Floor 1 Floor 2 Floor 2 Floor 3   Shared
-                                  Admin   IT      SOC     Red Team  Services
-                                     |     |       |       |          |
-                                     +-----+-------+-------+----------+
-                                                   |
-                         +-------------------------+-------------------+
-                         |             |             |          |       |
-                      Server        Database      Security   Evidence  Research
-                       Zone          Zone         Monitoring   Zone     Lab Zone
+                       [Edge Router / L3]
+                                |
+                         [Core Switching]
+              ________________|____________________
+             |                |                   |
+            DMZ          Internal Zones       Management Zone
+             |                |                   |
+     Corporate Website   Department Access    Network/Admin Tools
+                              |
+                ______________|________________
+               |              |                |
+          User Networks   Server Network   Security Monitoring
+               |              |                |
+       Six Departments   Apps / AD / Files     SIEM / Logs
+                              |
+                       Database Network
+                              |
+                        Restricted DB
 
-        Red Team Research Zone: isolated by default; access only to approved lab targets.
-        Evidence Zone: restricted to assigned engagement personnel and evidence custodians.
-        Blue Team: receives approved telemetry; no automatic unrestricted evidence access.
+       Floor 3 Research Lab ---- Controlled Lab Gateway
+                |                         |
+          Research Targets          Approved access only
+
+       Evidence Store -------- Restricted storage path
 ```
 
-This is conceptual only. The Packet Tracer topology will add actual devices, links, ports, VLANs, gateways, and routing after the required concepts are understood.
+This is a conceptual diagram. Packet Tracer files must contain the actual devices, links, interfaces, VLANs, gateways, routes, ACLs, and verified traffic tests.
 
 ## 6. Department segmentation
 
-The design should consider separate user segments for:
+The network design should consider separate user segments for:
 - Management.
 - IT & Infrastructure.
 - HR.
@@ -91,124 +101,101 @@ The design should consider separate user segments for:
 - Red Team office workstations.
 - Blue Team / SOC workstations.
 
-Additional protected segments should be considered for:
-- Servers.
-- Network and server management.
+Additional segments should be considered for:
+- Servers and internal applications.
+- Active Directory and infrastructure services.
+- Network management.
 - Database services.
 - DMZ services.
 - Security monitoring.
-- Red Team research targets.
-- Evidence repository.
-- Guest wireless devices, if included.
+- Research Lab management.
+- Isolated research targets.
+- Evidence storage.
+- Guest wireless, if used.
 
-Department membership does not imply unrestricted communication. Inter-zone traffic must be explicitly permitted based on business needs.
+Inter-segment communication must be explicitly permitted according to business need. A department should not be able to reach every other department or server by default.
 
-## 7. Red Team research and evidence boundaries
+## 7. Floor-by-floor network considerations
 
-The Red Team office, research lab, and evidence store are separate physical and logical functions.
+### Floor 1 — Administration
+- Provide access switching for Management, HR, and Finance workstations.
+- Keep reception/guest connectivity separate from corporate employee access.
+- Restrict HR and Finance application access using both network controls and application authorization.
+- Connect approved shared devices such as printers only to the segments and services that need them.
 
-- Red Team office workstations should access normal corporate services only as approved for their role.
-- Research systems should be isolated from normal corporate networks by default. Do not bridge vulnerable lab targets directly to the production-style enterprise network.
-- Any temporary path between research and other zones must be explicitly authorized, narrowly filtered, time-limited, logged, and removed after the exercise.
-- Evidence systems should be in a restricted evidence zone with least-privilege access, encryption where supported, audit logging, and documented chain of custody.
-- Blue Team monitoring may receive approved security telemetry from the research environment, but this does not grant automatic access to evidence contents.
+### Floor 2 — IT and Blue Team
+- Provide access switching for IT and Blue Team/SOC workstations.
+- Treat the server room and network room as physically restricted spaces.
+- Keep device management interfaces on the management network.
+- Keep SIEM/log collection protected; Blue Team analyst access should use approved roles and interfaces.
+- The server room may physically contain services belonging to different logical zones, including DMZ, application, identity, file, database, and backup functions.
 
-## 8. Network services and design decisions
+### Floor 3 — Red Team
+- Red Team office endpoints belong to the normal Red Team user segment.
+- Research Lab management and research targets must be separate logical zones.
+- Default to no route from intentionally vulnerable targets to corporate user networks or public internet.
+- Use a controlled gateway or jump path for any explicitly approved test access.
+- Evidence storage must have a restricted path and must not be a general share for all Red Team users.
+- The briefing room's guest connectivity, if needed, must not provide access to the lab or evidence store.
+
+## 8. Network services
 
 ### IP addressing and subnetting
-- Create a private IPv4 addressing plan for the lab.
-- Allocate address space by logical zone and expected device count.
-- Reserve addresses for network infrastructure and servers.
-- Document gateways, DHCP scopes, reservations, and static addresses.
-- Consider IPv6 after the initial IPv4 design is understood.
-- **Status:** Address ranges and subnet sizes remain TBD until subnetting study and capacity planning are complete.
+Create an address plan after subnetting practice. Document network ID, prefix/mask, default gateway, DHCP scope, reserved addresses, DNS servers, and purpose for every segment.
 
 ### DNS
-- Provide consistent internal name resolution.
-- Use a private lab namespace such as `corp.acme.test` for the simulated domain.
-- Define records for internal applications, servers, and network services.
-- Keep internal DNS separate from public DNS assumptions.
+- Use the lab's internal DNS for internal hostnames.
+- The proposed Active Directory namespace is `corp.acme.test`.
+- Use illustrative internal application hostnames only within the private lab DNS zone.
+- Do not treat `.test` hostnames as public internet domains.
 
 ### DHCP
-- Provide address assignment for user networks where appropriate.
-- Define scopes per subnet/VLAN.
-- Configure the correct gateway and DNS options.
-- Reserve or statically assign infrastructure addresses where required.
+- Use documented scopes for employee networks where appropriate.
+- Reserve static addresses for infrastructure devices and servers when justified.
+- Ensure guest or research DHCP services cannot leak into corporate segments.
 
-### Routing
-- Define how traffic moves between VLANs and network zones.
-- Use routing controls and ACLs to enforce approved communication.
-- Document default routes and any static or dynamic routing decisions.
+### Routing and access control
+- Define gateways and inter-VLAN routing after the VLAN plan is understood.
+- Apply ACLs/firewall rules based on required flows, not broad convenience rules.
+- Document each exception with source, destination, service, business reason, owner, and review date.
 
-### Firewall and access control
-- Control traffic between zones with a firewall or router ACLs.
-- Deny unnecessary inter-zone traffic by default where practical.
-- Permit only required application, identity, DNS, DHCP, monitoring, backup, and administrative flows.
-- Restrict the research zone and evidence zone separately.
-- Document the owner and reason for each exception.
+### Wireless
+- Separate corporate and guest wireless access if both are implemented.
+- Apply authentication appropriate for the chosen lab setup.
+- Do not bridge guest Wi-Fi into internal servers or management interfaces.
 
-### NAT and external access
-- Use NAT only where required by the external-connectivity design.
-- Do not assume internal applications need public access.
-- Document and secure any remote-access design separately.
+## 9. Core traffic requirements
 
-## 9. Proposed application placement
+Document and later validate flows such as:
+- Employee workstations to approved internal applications.
+- Domain-joined clients to required AD/DNS services.
+- Application servers to only their required database services.
+- IT administrative workstations to approved management interfaces.
+- Blue Team tools to approved log sources and telemetry endpoints.
+- Corporate Website in the DMZ to explicitly required backend services only.
+- Research Lab management to designated research targets.
+- Evidence services to assigned Red Team users and designated custodians only.
 
-| Service | Proposed zone | Notes |
-|---|---|---|
-| Corporate Website | DMZ, if public-facing simulation is required | Must not have unrestricted access to internal systems |
-| Employee Portal | Internal application/server zone | Employee access according to policy |
-| Helpdesk | Internal application/server zone | Employee submission and IT queue access |
-| HR and Finance | Internal application/server zone | Sensitive data; strict application and database authorization |
-| Client & Engagement Management | Internal application/server zone | Confidential scope, authorization, and engagement records |
-| Administrator Portal | Restricted management path | Authorized administrators only |
-| Database services | Database zone | Only approved application servers and administrators |
-| Security Operations Portal | Internal/security zone | Blue Team and approved responders |
-| Database Administration Console | Management zone | DBA and approved IT administration only |
-| Evidence repository | Evidence zone | Assigned engagement access and audit logging |
-| Vulnerable research targets | Isolated research zone | No route to normal enterprise segments by default |
+Do not permit broad any-to-any access as a shortcut.
 
-## 10. Physical office versus logical network
+## 10. Safety and isolation
 
-The floor plan describes where people and equipment are located. VLANs and network zones describe how devices communicate. A department in a separate room is not automatically isolated. A server rack in the same physical room may host services belonging to separate logical zones.
+- Use synthetic devices, accounts, and traffic.
+- Keep vulnerable research targets isolated by default.
+- Do not expose internal applications, database ports, administrative interfaces, or lab targets to the public internet.
+- Use snapshots and backups before controlled test exercises.
+- Stop a test if it begins affecting systems outside the approved lab scope.
 
-The Floor 2 server room may physically contain different rack groups for applications/AD, files/DNS, database, DMZ web, SIEM/logging, and backups. Their logical boundaries must still be enforced by network and host controls.
+## 11. Decisions intentionally left open
 
-The Floor 2 network room is a physical equipment area. The management network is a logical zone and should be documented separately from physical devices such as the firewall, edge router, core switches, and management switch/console.
+- Final VLAN IDs and names.
+- IPv4/IPv6 plan and subnet sizes.
+- Number and model of routers, switches, firewalls, and access points.
+- Whether routing is performed by a router, Layer 3 switch, or firewall.
+- Floor access-switch placement and inter-floor uplinks.
+- Firewall/ACL rules and approved traffic matrix.
+- DHCP scope and DNS server placement.
+- DMZ implementation details.
+- Lab gateway design and evidence-store network path.
 
-## 11. First Packet Tracer exercises
-
-Build incrementally:
-1. Connect a few PCs to one switch and verify same-network connectivity.
-2. Configure IPv4 addresses and default gateways.
-3. Add a second switch and test switch-to-switch connectivity.
-4. Create separate VLANs for three sample departments.
-5. Configure a trunk where required.
-6. Configure inter-VLAN routing.
-7. Apply ACLs to restrict selected department-to-department traffic.
-8. Add a simulated server network and practice DNS/DHCP concepts where Packet Tracer supports them.
-9. Save the `.pkt` file and document the topology and configuration.
-10. Expand toward the ACME floor plan only after the smaller topology works.
-
-Do not attempt all 50 employees in the first exercise. Packet Tracer is for learning network behavior; it does not replace later deployment of Windows Server, Active Directory, databases, and monitoring in virtual machines.
-
-## 12. Required diagrams and records
-
-The completed network design should include:
-- Three-floor physical office plan.
-- Logical network diagram.
-- Physical or virtual topology diagram.
-- VLAN and subnet table.
-- IP allocation table.
-- Device inventory.
-- Routing and gateway table.
-- Firewall and ACL policy table.
-- DNS and DHCP plan.
-- Application-to-network-zone mapping.
-- Administrative access path.
-- Red Team research isolation diagram.
-- Evidence-zone access path.
-
-## 13. Completion criteria
-
-The architecture is ready for implementation when the topology and addressing plan are documented, device roles are clear, required traffic flows are understood, denied flows are identified, the research and evidence zones are separately controlled, and the Packet Tracer prototype has been tested and saved.
+These decisions must be recorded after study and validated in Packet Tracer. Do not invent them in the floor-plan image.

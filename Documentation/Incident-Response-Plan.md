@@ -2,22 +2,19 @@
 
 ## 1. Purpose and status
 
-This plan defines how the simulated ACME Blue Team / SOC should handle security incidents in the lab. It is an educational procedure, not a substitute for a real organization's legal, regulatory, or contractual incident-response obligations.
-
-Use synthetic data and incidents created inside the lab.
+This plan defines how the simulated ACME Blue Team / SOC should handle security incidents in the lab. It is an educational procedure, not a substitute for real legal, regulatory, contractual, or organizational incident-response obligations. Use synthetic data and incidents created inside the lab.
 
 ## 2. Incident types in scope
 
-Examples include:
 - Suspected account compromise.
 - Malware or suspicious execution on a lab endpoint.
 - Unexpected privileged account or group change.
 - Unauthorized access to an application or file share.
 - Suspicious network traffic between lab zones.
-- Exposure of synthetic client, HR, Finance, or assessment evidence data.
+- Exposure of synthetic client, HR, Finance, or engagement data.
 - Misconfiguration of a firewall, server, database, or application.
 - Security weakness discovered during an authorized Red Team exercise.
-- Unauthorized physical access to the server room, network room, Research Lab, or Evidence Store.
+- Loss, unauthorized access, or integrity concern involving assessment evidence.
 
 ## 3. Roles
 
@@ -25,12 +22,12 @@ Examples include:
 |---|---|
 | Blue Team Lead | Coordinates response, prioritization, escalation, and closure |
 | Blue Team Analyst | Monitors alerts, triages, investigates, and records evidence |
-| IT / Systems Staff | Performs approved endpoint, server, identity, and network containment or recovery actions |
+| IT / Systems Staff | Performs approved endpoint, server, identity, and recovery actions |
 | Network Administrator | Applies approved network containment and restores network configuration |
 | Database Administrator | Supports database investigation, backup, recovery, and integrity checks |
-| Red Team Lead | Provides authorized exercise context and test details when an incident relates to a simulation |
-| Evidence Custodian | Protects evidence-store access and records evidence intake, movement, release, and custody |
-| Management | Receives appropriate impact summaries and approves business decisions |
+| Red Team Lead | Provides authorized exercise context and test details when activity relates to a simulation |
+| Evidence Custodian | Preserves evidence records, access history, integrity checks, and custody transfers |
+| Management | Receives impact summaries and approves business decisions |
 
 ## 4. Response workflow
 
@@ -39,11 +36,11 @@ Examples include:
 - Ensure relevant logs are collected.
 - Document incident categories and escalation paths.
 - Keep backups and recovery procedures available.
-- Verify access controls for restricted rooms and evidence storage.
+- Maintain a known-good lab baseline.
 
 ### Step 2 — Identify and report
 - Record the alert or report source.
-- Record the affected asset, account, time, and observed behavior.
+- Record affected asset, account, time, and observed behavior.
 - Create an incident record with a unique identifier.
 - Preserve relevant log references and evidence.
 
@@ -51,77 +48,60 @@ Examples include:
 - Determine whether the event is expected, suspicious, or confirmed within the lab.
 - Estimate affected systems and data categories.
 - Assign severity based on impact and scope.
-- Identify whether the activity is part of an approved Red Team exercise.
-- Determine whether physical or digital assessment evidence may be affected.
+- Identify whether activity is part of an approved Red Team exercise.
+- Determine whether sensitive business data or evidence may be affected.
 
 ### Step 4 — Contain
 - Use proportionate, approved actions to limit further impact.
 - Isolate a lab VM or test endpoint when appropriate.
 - Disable or restrict a test account only when justified and authorized.
-- Restrict evidence-store access if evidence integrity or confidentiality is at risk.
 - Avoid deleting evidence or making uncontrolled changes.
+- Record the action, approver, and timestamp.
 
 ### Step 5 — Investigate
-- Review relevant identity, endpoint, network, application, database, and physical-access events.
+- Review identity, endpoint, network, application, and database events.
 - Build a timeline.
 - Record affected assets and accounts.
 - Preserve evidence with timestamps and access controls.
-- Document uncertainty and distinguish confirmed facts from hypotheses.
-- Maintain chain-of-custody records for collected items.
+- If evidence-store integrity is in question, restrict access and preserve the original item and custody log.
 
 ### Step 6 — Eradicate and recover
-- Remove the cause or correct the configuration.
-- Restore systems from known-good backups when needed.
-- Reset affected lab credentials where appropriate.
-- Validate service functionality and security controls before returning a system to normal lab use.
-- Verify evidence integrity before releasing any evidence back into an engagement workflow.
+- Remove the confirmed cause or restore a known-good snapshot.
+- Patch or correct the affected configuration.
+- Rotate test credentials if required.
+- Verify services and access controls before returning a lab segment to use.
 
 ### Step 7 — Lessons learned
-- Record root cause, impact, response actions, and gaps.
-- Create remediation tasks with owners.
-- Update detections, policies, and documentation.
-- Retest the original weakness.
+- Document root cause, impact, detection gaps, response actions, and remediation.
+- Update detection logic, policies, or architecture as needed.
+- Retest the relevant security control.
 
-## 5. Evidence handling
+## 5. Evidence and chain of custody
 
-- Use synthetic data and lab-owned systems.
-- Record who collected evidence, when, and from which asset.
-- Store evidence in the restricted Evidence Store or approved digital repository.
-- Limit evidence access to assigned engagement personnel and designated custodians.
-- Record each access, transfer, export, release, and disposal event.
-- Do not publish credentials, tokens, private keys, or unnecessary personal information.
-- Preserve original logs where practical and document any transformations.
+Each evidence item should have:
+- A unique evidence identifier.
+- A related incident or engagement identifier.
+- Collector identity and collection timestamp.
+- Source asset and collection method.
+- Hash or integrity value where applicable.
+- Storage location and classification.
+- Every access, transfer, copy, and integrity verification.
+- Retention and disposal status.
 
-## 6. Red Team exercise coordination
+Keep originals protected where possible and analyze controlled copies. Do not place real client evidence or secrets in the public repository.
 
-Before a planned simulation, the Red Team must provide written authorization, scope, exclusions, test window, test accounts, expected activity, emergency contact, and cleanup plan. Blue Team monitoring should know whether the exercise is announced or unannounced according to the lab exercise plan.
+## 6. Incident record fields
 
-The Research Lab must remain isolated from normal enterprise systems unless an explicit, controlled route is approved for the exercise. Stop the activity if it exceeds scope or risks affecting systems outside the isolated lab.
-
-## 7. Incident record template
-
-```text
-Incident ID:
-Reported by:
-Date and time:
-Affected asset(s):
-Affected account(s):
-Incident category:
-Initial severity:
-Description:
-Evidence references:
-Evidence custodian:
-Triage result:
-Containment actions:
-Investigation timeline:
-Root cause:
-Recovery actions:
-Lessons learned:
-Remediation owner:
-Retest result:
-Closure approval:
-```
-
-## 8. Validation exercise
-
-After the monitoring environment exists, run a harmless, pre-approved simulation in an isolated lab. Confirm that the event is logged, detected, triaged, documented, and closed. Do not use real malware or disruptive actions for the initial exercise.
+At minimum, record:
+- Incident ID and title.
+- Detection/report source.
+- Date and time.
+- Affected assets, identities, and network zones.
+- Incident category and severity.
+- Red Team exercise relationship, if any.
+- Assigned owner and responders.
+- Timeline and key decisions.
+- Evidence references.
+- Containment, eradication, and recovery actions.
+- Root cause and remediation.
+- Closure approval and lessons learned.

@@ -1,23 +1,18 @@
 # Documentation Changelog
 
-## 2027-01-02 — Three-floor office and network design alignment
+## 2027-01-02 — Three-floor baseline and repository consistency refresh
 
-- Updated the physical headquarters baseline from two floors to three floors.
-- Confirmed Floor 1 as Management, HR, and Finance (13 employees).
-- Confirmed Floor 2 as IT & Infrastructure and Blue Team / SOC (25 employees).
-- Moved the Red Team to Floor 3 (12 employees).
-- Added Floor 3 requirements for a Red Team office, isolated Research Lab, briefing room, and restricted Evidence Store.
-- Added physical-access, evidence-handling, and chain-of-custody requirements.
-- Clarified that physical rooms and floors do not create network segmentation by themselves.
-- Added the Floor 3 Research Lab and Evidence Store as distinct logical security zones to consider in the network design.
-- Clarified that the Floor 2 server room may host separate logical service zones in shared physical racks.
-- Clarified that the management network is a logical network, not a physical rack device.
-- Aligned the root README to the approved six-department, 50-employee organization.
+- Standardized the company at six departments and 50 planned employees.
+- Standardized the workforce distribution at 4 / 9 / 5 / 4 / 12 / 16.
+- Standardized Floor 1 as Administration (13 employees): Management, HR, and Finance.
+- Standardized Floor 2 as IT and Blue Team operations (25 employees): IT & Infrastructure, Blue Team / SOC, server room, and network room.
+- Standardized Floor 3 as Red Team operations (12 employees): Red Team office, isolated Research Lab, briefing room, and restricted Evidence Store.
+- Added physical-to-logical network mapping and clarified that room/floor boundaries do not create network segmentation.
+- Added separate Research Lab and Evidence Store considerations.
+- Aligned root README, requirements, access control, applications, network, identity, database, security, incident response, and roadmap documentation.
+- Added a repository review note explaining the prior inconsistencies.
+- Preserved the learning-first approach and approximately one-hour-per-day study constraint.
 
-## 2027-01-02 — Previous documentation baseline
+## Documentation status rule
 
-- Defined ACME as a cybersecurity services company.
-- Standardized the organization at 50 employees across six departments.
-- Added the internal application inventory and initial role-based access-control model.
-- Added a proposed network-zone design while leaving VLAN IDs, IP addressing, and device-level topology open for the networking study.
-- Added a milestone-based roadmap reflecting the Cisco Packet Tracer learning stage and the one-hour-per-day study constraint.
+A document describes a plan unless it explicitly records an implemented and tested result. Update this changelog when substantive project decisions or repository structures change. Do not mark an artifact complete merely because a planned folder or document exists.
