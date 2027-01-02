@@ -6,7 +6,7 @@
 
 ## 1. Project Overview
 
-ACME Corporation is a fictional technology company whose complete IT infrastructure will be designed, developed, deployed, and secured from scratch.
+ACME Corporation is a fictional cybersecurity company whose complete IT infrastructure will be designed, developed, deployed, and secured from scratch.
 
 This project aims to simulate a real-world enterprise environment, including corporate networks, Windows infrastructure, Active Directory, internal applications, databases, and security monitoring systems.
 
@@ -19,16 +19,16 @@ The objective is not simply to deploy services, but to understand how every comp
 | Property | Description |
 |---|---|
 | Company name | ACME Corporation |
-| Industry | Technology and Software Development |
+| Industry | Cybersecurity Services |
 | Planned employees | 50 |
-| Departments | Management, IT, HR, Finance, Red Team, Blue Team |
+| Departments | Management, IT, HR, Finance, Sales, Red Team, Blue Team |
 | Environment | Simulated enterprise infrastructure |
 | Deployment | Virtualized environment |
 | Main objective | Enterprise engineering and cybersecurity research |
 
 ## 3. Organizational Structure
 
-The company is divided into six departments.
+The company is divided into seven departments.
 
 | Department | Employees | Responsibilities |
 |---|---:|---|
@@ -36,11 +36,10 @@ The company is divided into six departments.
 | IT | 7 | Infrastructure administration and technical support |
 | HR | 4 | Employee records and human resources management |
 | Finance | 3 | Financial operations and company finances |
+| Sales | 8 | Customer relations, quotes and CRM use |
 | Red Team | 10 | Authorized security assessments and attack simulation |
 | Blue Team | 15 | Security monitoring, defense and incident response |
-| **Total assigned** | **42** | |
-| **Unassigned positions** | **8** | To be defined |
-| **Planned company total** | **50** | |
+| **Total** | **50** | |
 
 ### Department Responsibilities
 
@@ -64,6 +63,10 @@ The company is divided into six departments.
 - Manage financial operations.
 - Maintain financial records.
 - Use financial management applications.
+
+**Sales**
+- Manage customer relationships and quotes.
+- Use the customer system.
 
 **Red Team**
 - Conduct authorized penetration tests.
@@ -125,12 +128,12 @@ The planned environment will contain the following components.
 
 The following table defines the initial planned access permissions for each department.
 
-| Resource | HR | Finance | IT | Red Team | Blue Team |
-|---|---|---|---|---|---|
-| Employee records | Full | None | Limited | Request | Necessary |
-| Financial system | None | Full | Technical | None | None |
-| Helpdesk | Submit | Request | Full | Request | Necessary |
-| Customer system | Limited | Technical | Full | None | Full read |
+| Resource | Management | HR | Finance | IT | Sales | Red Team | Blue Team |
+|---|---|---|---|---|---|---|---|
+| Employee records | Limited | Full | None | Limited | None | Request | Necessary |
+| Financial system | Read | None | Full | Technical | None | None | None |
+| Helpdesk | Submit | Submit | Submit | Full | Submit | Submit | Necessary |
+| Customer system | Read | None | Limited | Technical | Limited | None | Necessary |
 
 ### Access Control Principles
 
@@ -140,7 +143,7 @@ Each department should receive only the permissions necessary to perform its res
 
 Access permissions will be implemented and enforced through appropriate application-level authorization, Active Directory groups, and infrastructure access controls.
 
-The terms Full, Limited, Technical, Request, Necessary, Submit, and Full read will be formally defined in the access-control documentation before implementation.
+The access levels are defined in [Access-Control.md](Documentation/Access-Control.md).
 
 ## 6. Project Objectives
 
@@ -166,7 +169,7 @@ The project will be developed through progressive phases.
 - [x] Create the project repository.
 - [x] Establish initial repository structure.
 - [x] Define company overview.
-- [ ] Finalize organizational structure.
+- [x] Finalize organizational structure.
 - [ ] Define detailed access-control policies.
 - [ ] Design enterprise network architecture.
 - [ ] Set up virtualization environment.
@@ -246,9 +249,10 @@ ACME/
 │
 ├── Documentation/
 │   ├── Company-Overview.md
+│   ├── Requirements.md
 │   ├── Access-Control.md
 │   ├── Roadmap.md
-│   └── Network-Architecture.md
+│   └── Network-Architecture.md (planned)
 │
 ├── Network/
 │
@@ -271,13 +275,14 @@ ACME/
 
 **Current phase: Company planning and documentation.**
 
-The organizational structure and initial enterprise requirements are being defined.
+The organizational structure is defined. Detailed access-control policies are next.
 
 The next development milestone is designing the network architecture before deploying the virtualized infrastructure.
 
-## 12. Author
+## 12. Authors
 
-**Doummas**
+- **Doummas**: documentation and access-control design
+- **Yahya Sammoud**: website and initial documentation
 
 Areas of interest:
 - Cybersecurity
