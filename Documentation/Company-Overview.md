@@ -1,63 +1,159 @@
-ACME Corporation
+# ACME Corporation — Company Overview
 
-1. Company Overview
+## 1. Purpose of this document
 
+This document defines the fictional organization that the ACME lab will simulate. It is the source of truth for the company's business purpose, departments, planned headcount, services, and high-level IT requirements.
 
-. Company name: ACME Corporation.
-. Business activity: technology company.
-. Number of simulated employees: 50.
-. Departments: IT, HR, Finance, Sales, Management.
-. Employee roles and responsibilities.
-. Applications the company needs.
-. Infrastructure the company needs.
+## 2. Company profile
 
-2. Departments
+ACME Corporation is a fictional **cybersecurity services company**. It provides authorized security services to clients and operates its own internal enterprise IT environment.
 
-Department          Employees          Responsibility
+The lab will simulate the systems needed to run a 50-person cybersecurity company. It will be built progressively so the project owner can learn networking, systems administration, web development, identity management, security operations, and security assessment through practical implementation.
 
-Management          3                  Company administration
+| Property | Definition |
+|---|---|
+| Company name | ACME Corporation |
+| Industry | Cybersecurity services |
+| Planned employees | 50 |
+| Departments | Management, IT, HR, Finance, Red Team, Blue Team |
+| Services | Penetration testing, vulnerability assessment, red-team engagements, blue-team operations, monitoring, incident response, security consulting |
+| Environment | Local virtualized educational enterprise lab |
+| Business data | Synthetic data only |
 
-IT                  7                  Infrastructure and technical support
+ACME is a simulated company; it does not represent an operating service provider or real client engagements.
 
-HR                  4                  Employee management
+## 3. Organizational structure and headcount
 
-Finance             3                  Financial operations
+| Department | Employees | Core responsibility |
+|---|---:|---|
+| Management | 4 | Direction, business operations, approvals, and client-engagement oversight |
+| IT | 9 | Network, systems, databases, infrastructure, and technical support |
+| HR | 5 | Employee records and employee lifecycle administration |
+| Finance | 4 | Budgets, invoices, expenses, and accounting |
+| Red Team | 12 | Authorized penetration testing, vulnerability research, and adversary simulation |
+| Blue Team | 16 | Security monitoring, detection, investigation, incident response, and defensive improvement |
+| **Total** | **50** | |
 
-Red teamer          10                 Test systems
+### 3.1 Additional roles included in the 50-person plan
 
-Blue Teamer         15                 Defend systems
+The initial department estimates accounted for 42 employees. These eight roles are included in the final allocations above; they are not additional to the 50-person total.
 
+| Role | Department | Main responsibility |
+|---|---|---|
+| Director | Management | Leads the company and approves designated business decisions |
+| Network Administrator | IT | Manages network infrastructure and network services |
+| Database Administrator | IT | Operates database platforms, backups, recovery, and database permissions |
+| HR Manager | HR | Oversees HR operations and employee-record workflows |
+| Finance Manager | Finance | Oversees financial operations and approvals |
+| Red Team Lead | Red Team | Plans and supervises approved security assessments |
+| Senior Security Consultant | Red Team | Leads complex assessments and reviews technical findings |
+| Blue Team Lead | Blue Team | Oversees monitoring, detection, and incident response |
 
-3. Required Systems
+### 3.2 Department responsibilities
 
-Windows Server infrastructure
+**Management**
+- Set company priorities and approve business decisions.
+- Review company-level performance and operational reports.
+- Oversee client relationships and security engagements.
+- Approve engagement authorization, scope, and resource allocation.
 
-Active Directory
+**IT**
+- Operate networks, servers, endpoints, and internal services.
+- Administer DNS, DHCP, routing, switching, and firewall configurations.
+- Maintain Windows Server and Active Directory.
+- Provide technical support through the helpdesk.
+- Maintain database platforms and backup/recovery processes.
 
-DNS and DHCP
+**HR**
+- Maintain employee records and department information.
+- Handle recruitment, onboarding, offboarding, and leave workflows.
+- Restrict sensitive personnel information to authorized HR roles.
 
-Employee computers
+**Finance**
+- Maintain budgets, expense records, invoices, and financial reports.
+- Process approved financial workflows.
+- Protect financial information from unrelated technical and operational roles.
 
-Corporate website
+**Red Team**
+- Conduct penetration tests and vulnerability assessments only under written authorization.
+- Perform controlled adversary simulations within approved scope and time windows.
+- Record evidence, validate impact, and prepare technical findings.
+- Keep client data and assessment evidence restricted to assigned engagement personnel.
 
-Employee portal
+**Blue Team**
+- Monitor endpoint, identity, network, and application security events.
+- Triage alerts and investigate suspected incidents.
+- Coordinate incident response and remediation.
+- Improve logging, detection coverage, and defensive controls.
 
-HR management application
+## 4. Cybersecurity services represented in the simulation
 
-Finance application
+ACME's simulated business activities include:
 
-IT helpdesk
+- Web application and API security assessments.
+- Internal network and Active Directory assessments.
+- Vulnerability assessment and remediation validation.
+- Authorized red-team and adversary-emulation exercises.
+- Security monitoring and incident response.
+- Detection engineering and security consulting.
 
-Database server
+A dedicated Sales department is not part of the current organization. Client administration, engagement planning, contract-related records, schedules, and deliverables are handled through Management and the Client & Engagement Management application. Finance handles billing and financial records.
 
-File server
+## 5. Required enterprise systems
 
-Security monitoring system
+### Network and infrastructure
+- Routers, managed switches, VLANs, routing, ACLs, and firewalling.
+- DNS and DHCP services.
+- Internal network segments and a DMZ for approved public-facing services.
+- Virtualization hosts and virtual machines.
 
-4. Project Objectives
+### Windows and identity
+- Windows Server.
+- Active Directory Domain Services.
+- Domain users, security groups, Organizational Units, and Group Policy.
+- Employee workstations and file services.
+- Separate privileged accounts for administrative work where practical.
 
-Build an enterprise environment from scratch.
+### Applications and data
+- Corporate website and internal employee applications.
+- Application APIs and database services.
+- Client and engagement records.
+- IT asset inventory and internal knowledge base.
+- Helpdesk and service-request workflows.
 
-Understand how its infrastructure, applications, users, authentication, authorization and networks interact.
+### Security operations
+- Windows event logging and endpoint telemetry.
+- Centralized log collection and analysis.
+- Security alert and incident tracking.
+- Vulnerability and remediation records.
 
-Implement security controls, conduct authorized security assessments, identify vulnerabilities and improve the infrastructure.
+## 6. Design principles
+
+1. **Least privilege:** users receive only the access necessary for their role.
+2. **Separation of duties:** approval, administration, security testing, and business-data ownership should not be unnecessarily combined.
+3. **Segmentation:** user, server, management, security-monitoring, DMZ, and research environments should have defined boundaries.
+4. **Accountability:** privileged and security-sensitive actions should be logged.
+5. **Privacy:** use synthetic records and limit access to HR, Finance, client, and security data.
+6. **Resilience:** document backup, restoration, and recovery procedures.
+7. **Safe research:** intentionally vulnerable copies remain isolated and are assessed only within written scope.
+
+## 7. Project objectives
+
+- Design and build the enterprise network.
+- Learn and deploy virtualization, Windows Server, and Active Directory.
+- Develop internal business applications and APIs.
+- Integrate identity, authentication, and application authorization.
+- Implement database operations and data protection.
+- Build security monitoring and incident workflows.
+- Perform controlled web, infrastructure, and enterprise security assessments.
+- Document findings, remediate weaknesses, and retest.
+
+## 8. Assumptions and items to finalize
+
+The following are planning assumptions, not completed implementation decisions:
+
+- The company has one primary office in the simulated environment.
+- The initial deployment is local and virtualized.
+- Employee and client information is synthetic.
+- Network VLAN IDs, subnets, firewall rules, server sizing, and final product choices will be set in the Network Architecture and implementation documents after the relevant learning and lab work.
+- The final identity-integration approach will be selected after the Active Directory environment is operational.
