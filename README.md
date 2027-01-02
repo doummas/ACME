@@ -10,7 +10,7 @@ ACME Corporation is a fictional cybersecurity services company used as a hands-o
 
 The initial objective is to build a documented, secure enterprise baseline. Later, isolated research copies will support authorized penetration-testing exercises, vulnerability research, red-team simulations, blue-team detection, incident response, remediation, and retesting.
 
-> **Educational project:** ACME is fictional. It is not an operating security provider and does not represent real clients or engagements. Use synthetic identities, records, and evidence in the lab.
+
 
 ## Company profile
 
@@ -51,7 +51,7 @@ Client relationships, proposals, engagement coordination, authorization records,
 | Floor 3 | Offensive security and research | Red Team office, isolated Research Lab, briefing room, restricted Evidence Store | 12 |
 | **Total** | **Three floors, six departments** | | **50** |
 
-The Floor 1 and Floor 2 backgrounds are included under [`Network/Backgrounds/`](Network/Backgrounds/). Floor 3 is specified in [`Physical-Office-Layout.md`](Documentation/Physical-Office-Layout.md); its final drawing is still a planned artifact.
+The Floor 1 Floor 2 and Floor 3 backgrounds are included under [`Network/Backgrounds/`](Network/Backgrounds/). Floor 3 is specified in [`Physical-Office-Layout.md`](Documentation/Physical-Office-Layout.md); its final drawing is still a planned artifact.
 
 ## Planned enterprise systems
 
