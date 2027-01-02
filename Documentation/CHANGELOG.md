@@ -1,14 +1,23 @@
-Documentation Changelog
-2027-01-02 — Documentation consistency and design refresh
-- Reconciled the documentation with the six-department, 50-person cybersecurity company model.
-- Aligned department references and staffing with the approved six-department structure.
-- Kept client relationships and engagement coordination under Management.
-- Expanded the department requirements to include Finance and all six departments.
-- Aligned the access-control matrix with the current application inventory and least-privilege model.
-- Preserved the internal application plan and clarified which applications are public-facing, internal, or restricted administrative tools.
-- Kept network VLAN IDs, IP ranges, device models, and firewall rules undecided until networking study and Packet Tracer validation are complete.
-- Added physical office, Active Directory, database, security policy, and incident response design documents.
-- Added a documentation index and Network directory instructions.
-- Preserved the milestone-based roadmap and approximately one-hour-per-day study constraint.
-Documentation status rule
-A document describes a plan unless it explicitly records an implemented and tested result. Update this changelog when substantive project decisions or documentation structures change.
+# Documentation Changelog
+
+## 2027-01-02 — Three-floor office and network design alignment
+
+- Updated the physical headquarters baseline from two floors to three floors.
+- Confirmed Floor 1 as Management, HR, and Finance (13 employees).
+- Confirmed Floor 2 as IT & Infrastructure and Blue Team / SOC (25 employees).
+- Moved the Red Team to Floor 3 (12 employees).
+- Added Floor 3 requirements for a Red Team office, isolated Research Lab, briefing room, and restricted Evidence Store.
+- Added physical-access, evidence-handling, and chain-of-custody requirements.
+- Clarified that physical rooms and floors do not create network segmentation by themselves.
+- Added the Floor 3 Research Lab and Evidence Store as distinct logical security zones to consider in the network design.
+- Clarified that the Floor 2 server room may host separate logical service zones in shared physical racks.
+- Clarified that the management network is a logical network, not a physical rack device.
+- Aligned the root README to the approved six-department, 50-employee organization.
+
+## 2027-01-02 — Previous documentation baseline
+
+- Defined ACME as a cybersecurity services company.
+- Standardized the organization at 50 employees across six departments.
+- Added the internal application inventory and initial role-based access-control model.
+- Added a proposed network-zone design while leaving VLAN IDs, IP addressing, and device-level topology open for the networking study.
+- Added a milestone-based roadmap reflecting the Cisco Packet Tracer learning stage and the one-hour-per-day study constraint.

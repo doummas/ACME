@@ -1,105 +1,103 @@
 # ACME Corporation — Enterprise Infrastructure & Cybersecurity Lab
 
-![Status](https://img.shields.io/badge/status-in%20development-orange)
-![Project](https://img.shields.io/badge/project-enterprise%20cybersecurity%20lab-blue)
-![Focus](https://img.shields.io/badge/focus-networking%20%7C%20red%20team%20%7C%20blue%20team-informational)
+![Status](https://img.shields.io/badge/Status-Planning%20%26%20Learning-orange)
+![Company](https://img.shields.io/badge/Company-Cybersecurity%20Services-blue)
+![Employees](https://img.shields.io/badge/Planned%20Employees-50-success)
 
 ## Project overview
 
-ACME Corporation is a fictional cybersecurity services company used as a hands-on enterprise engineering and cybersecurity learning project. The environment is being designed and built from the ground up so its owner can understand how a real organization's network, systems, identities, applications, databases, and security operations fit together.
+ACME Corporation is a fictional cybersecurity services company and an educational enterprise lab. The project is being designed and built from the ground up to help its owner understand how a real organization operates: its people, offices, networks, servers, identity systems, applications, databases, and security operations.
 
-The project is a local educational lab. It uses synthetic employees, clients, assets, and business records. It does not represent an operating service provider or real client engagements.
+The lab will be developed progressively. The first goal is to build a well-documented enterprise environment; later, isolated copies will be used for authorized penetration testing, vulnerability research, red-team simulation, blue-team detection, and remediation exercises.
 
-The aim is to **design, build, understand, secure, assess, and improve** a complete simulated enterprise—not merely to run tools against prebuilt vulnerable machines.
+**ACME is a simulated company. It does not represent a real service provider or real client engagements. Use synthetic data only.**
 
 ## Company profile
 
-| Property | Planned design |
+| Property | Definition |
 |---|---|
 | Company | ACME Corporation |
 | Industry | Cybersecurity services |
-| Planned workforce | 50 people |
+| Planned employees | 50 |
 | Departments | Management, IT & Infrastructure, HR, Finance, Red Team, Blue Team / SOC |
-| Environment | Local virtualized educational enterprise lab |
-| Data | Synthetic data only |
-| Current learning stage | Cisco Packet Tracer and networking fundamentals |
+| Headquarters | One simulated office in New York, USA |
+| Building | Three floors |
+| Initial deployment | Local, virtualized educational lab |
+| Services represented | Penetration testing, vulnerability assessment, red-team engagements, blue-team operations, monitoring, incident response, and security consulting |
 
 ## Organizational structure
 
-| Department | Planned employees | Main responsibility |
+| Department | Employees | Main responsibility |
 |---|---:|---|
-| Management | 4 | Direction, business operations, client relationships, engagement approvals |
-| IT & Infrastructure | 9 | Networks, servers, identity services, databases, endpoints, and technical support |
-| HR | 5 | Recruitment, employee records, onboarding, offboarding, and leave workflows |
-| Finance | 4 | Budgets, invoices, expenses, accounting, and financial reporting |
-| Red Team | 12 | Authorized penetration tests, vulnerability assessments, and adversary simulation |
-| Blue Team / SOC | 16 | Monitoring, detection, investigation, incident response, and defensive improvement |
+| Management | 4 | Company direction, business operations, client relationships, engagement approvals, and oversight |
+| IT & Infrastructure | 9 | Networks, servers, Active Directory, databases, endpoints, and technical support |
+| HR | 5 | Employee records and employee lifecycle workflows |
+| Finance | 4 | Budgets, invoices, expenses, and accounting |
+| Red Team | 12 | Authorized security assessments, vulnerability research, and controlled adversary simulation |
+| Blue Team / SOC | 16 | Security monitoring, detection, investigation, incident response, and defensive improvement |
 | **Total** | **50** | |
 
-Client relationships and engagement coordination are handled by Management through the Client & Engagement Management application.
+Client relationships and engagement coordination are handled by Management.
 
-The eight key roles included in the 50-person allocation are documented in [Company Overview](Documentation/Company-Overview.md). They are already counted in the department totals, not additional employees.
+## Headquarters floor allocation
+
+| Floor | Areas | Employees |
+|---|---|---:|
+| Floor 1 — Administration | Management, HR, Finance, reception, meeting room, employee common area | 13 |
+| Floor 2 — IT & Blue Team | IT & Infrastructure, Blue Team / SOC, restricted server room, restricted network room | 25 |
+| Floor 3 — Red Team | Red Team workspace, isolated research lab, briefing room, secure evidence store | 12 |
+| **Total** | **Three floors, six departments** | **50** |
+
+The Floor 1 and Floor 2 plans are available as visual references. The Floor 3 room arrangement is specified in `Documentation/Physical-Office-Layout.md`; its final drawing still needs to be created and reviewed.
 
 ## Planned enterprise systems
 
-- Enterprise network with routers, managed switches, VLANs, routing, firewalling, and controlled network zones.
+- Enterprise network with routers, managed switches, VLANs, routing, ACLs, firewalls, DNS, and DHCP.
 - Windows Server and Active Directory Domain Services.
-- Internal DNS and DHCP services.
-- Employee workstations and file services.
-- Corporate website and internal web applications.
-- Application and database services.
-- IT asset inventory and helpdesk workflows.
-- Security logging, monitoring, and incident management.
-- Isolated research systems for authorized testing exercises.
+- Employee workstations, file services, and administrative workstations.
+- Corporate website and internal business applications.
+- PostgreSQL databases and controlled application service accounts.
+- Centralized logging, endpoint telemetry, SIEM or log analysis, and incident tracking.
+- Separate and isolated Red Team research environment.
+- Restricted evidence storage and engagement records.
 
-## Internal applications
+## Planned internal applications
 
-The planned application suite includes:
+| Application | Purpose |
+|---|---|
+| Corporate Website | Public company information and contact details in the simulation |
+| Employee Portal | Employee dashboard, self-service, and internal application links |
+| IT Helpdesk | Tickets, support requests, and access requests |
+| Administrator Portal | Restricted application and account administration |
+| HR Management | Employee records and HR workflows |
+| Finance System | Financial records, expenses, invoices, and reports |
+| Client & Engagement Management | Client records, written authorization, scope, schedules, and deliverables |
+| IT Asset Management | Hardware, software, ownership, and maintenance inventory |
+| Internal Knowledge Base | Internal procedures, guides, and policies |
+| Security Operations Portal | Alerts, incidents, investigations, and remediation |
+| Database Administration Console | Restricted database operations, backups, and monitoring |
 
-1. Corporate Website
-2. Employee Portal
-3. IT Helpdesk and Service Requests
-4. Administrator Portal
-5. HR Management
-6. Finance System
-7. Client & Engagement Management
-8. IT Asset Management
-9. Internal Knowledge Base
-10. Security Operations Portal
-11. Database Administration Console
+The corporate website is the only application planned for public-facing access. Internal applications and administrative consoles remain private or use a separately designed secure remote-access path.
 
-See [Internal Applications](Documentation/Internal-Applications.md) for users, example lab hostnames, workflows, and access requirements. These applications are planned; they are not implemented merely because they appear in this list.
+## Project methodology
 
-## Development methodology
-
-1. Define the fictional company, departments, responsibilities, and requirements.
-2. Study networking and design the logical and physical network.
-3. Build and validate the network in Cisco Packet Tracer.
-4. Select a suitable hypervisor and create isolated virtual networks.
-5. Deploy Windows Server and build the Active Directory lab.
-6. Develop the corporate and internal applications.
-7. Add databases and integrate identity and authorization.
-8. Implement logging, monitoring, backup, and security controls.
-9. Preserve a secure baseline and create isolated research copies.
+1. Define the company and its requirements.
+2. Design the physical office and logical network separately.
+3. Learn networking and validate small Packet Tracer labs.
+4. Build the virtualized network.
+5. Deploy Windows Server and Active Directory.
+6. Develop the web applications and database layer.
+7. Integrate identity, authentication, authorization, and auditing.
+8. Implement monitoring, backups, and security controls.
+9. Create isolated research copies with controlled weaknesses.
 10. Conduct authorized assessments, document findings, remediate, and retest.
 
-The guiding principle is **Build → Understand → Secure → Isolate a research copy → Assess → Remediate → Retest**.
+## Current learning status
 
-## Current status
-
-- [x] Public GitHub repository created.
-- [x] Company defined as a cybersecurity services company.
-- [x] Six departments and a 50-person plan established.
-- [x] Initial company and application requirements documented.
-- [x] Introductory *Getting Started with Cisco Packet Tracer* certificate completed on 31 December 2026.
-- [ ] Complete the current Packet Tracer learning and practical exercises.
-- [ ] Complete the planned Cisco networking course.
-- [ ] Design and validate the first ACME network topology.
-- [ ] Build the virtualized network and Windows / Active Directory environment.
-- [ ] Develop and integrate the applications.
-- [ ] Implement monitoring and conduct controlled security assessments.
-
-Progress is milestone-based, not deadline-based. The project owner is in high school and normally has approximately one hour per day for this project; school responsibilities take priority.
+- Introductory **Getting Started with Cisco Packet Tracer** certificate completed on 31 December 2026.
+- Currently studying Cisco Packet Tracer and networking fundamentals.
+- The planned next learning step is a Cisco networking course after the current Packet Tracer study is complete.
+- Study time is approximately one hour per day; high-school responsibilities take priority.
 
 ## Repository structure
 
@@ -107,7 +105,6 @@ Progress is milestone-based, not deadline-based. The project owner is in high sc
 ACME/
 ├── README.md
 ├── Documentation/
-│   ├── Documentation-Index.md
 │   ├── Company-Overview.md
 │   ├── Requirements.md
 │   ├── Access-Control.md
@@ -119,6 +116,7 @@ ACME/
 │   ├── Security-Policies.md
 │   ├── Incident-Response-Plan.md
 │   ├── Roadmap.md
+│   ├── Documentation-Index.md
 │   └── CHANGELOG.md
 ├── Network/
 │   ├── README.md
@@ -127,25 +125,27 @@ ACME/
 │   ├── Screenshots/
 │   ├── Diagrams/
 │   └── Backgrounds/
-└── Web-Applications/
-    └── README.md
+├── Windows-Server/
+├── Active-Directory/
+├── Web-Applications/
+├── Database/
+├── Security/
+├── Monitoring/
+└── Reports/
 ```
 
-Additional infrastructure, security, monitoring, database, and report directories can be added as those components are actually built.
+## Safety and scope
 
-## Safety and authorization
+All testing must be limited to systems owned by this lab or explicitly authorized for testing. Intentionally vulnerable research systems must remain isolated from the normal enterprise environment. Use synthetic users, clients, and business records. Do not store real credentials, tokens, private keys, or confidential client information in this public repository.
 
-- Only test systems owned by this project or systems for which explicit authorization exists.
-- Keep intentionally vulnerable research copies isolated from the normal enterprise lab and public networks.
-- Use synthetic employee and client data.
-- Record assessment scope, approvals, test windows, and cleanup steps.
-- Do not store passwords, tokens, private keys, or real personal data in Git.
-- Do not mark a planned feature as complete until it has been implemented and verified.
+## Project status
 
-## Documentation
-
-Start with the [Documentation Index](Documentation/Documentation-Index.md). It links to the company model, requirements, access control, applications, physical office plan, network architecture, identity design, database design, security policies, incident response, and roadmap.
+**Current phase: networking fundamentals and physical/network design.** The company requirements and initial office layouts are being documented. VLAN IDs, IP ranges, final device models, port assignments, and firewall rules will be selected only after the relevant networking concepts have been studied and validated in Packet Tracer.
 
 ## Author
 
-**Doummas** — personal educational project focused on enterprise infrastructure, networking, web application security, vulnerability research, red teaming, and blue teaming.
+**Doummas** — cybersecurity learning, enterprise infrastructure design, and project development.
+
+---
+
+ACME is a long-term educational and portfolio project. Features must not be marked complete until they have been implemented, tested, and documented.

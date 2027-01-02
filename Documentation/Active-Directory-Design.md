@@ -8,7 +8,7 @@ This document defines the planned identity and directory design for the future A
 
 Proposed internal lab domain: `corp.acme.test`.
 
-The `.test` namespace is intended for private lab use. Do not treat it as a public production domain. The final domain naming choice should be reviewed before deployment and documented consistently in DNS and application configuration.
+The `.test` namespace is intended for private lab use. It is not a public production domain. Review the naming choice before deployment and document it consistently in DNS and application configuration.
 
 ## 3. Domain services
 
@@ -21,7 +21,7 @@ The lab is expected to use:
 
 A single domain controller may be sufficient for the initial educational lab. A second controller can be introduced later to study redundancy and replication; high availability is not assumed in the first build.
 
-## 4. Proposed Organizational Unit structure
+## 4. Organizational Unit structure
 
 ```text
 corp.acme.test
@@ -36,17 +36,22 @@ corp.acme.test
     ├── Workstations
     │   ├── Administration
     │   ├── IT
-    │   ├── Red-Team
-    │   └── Blue-Team
+    │   ├── HR
+    │   ├── Finance
+    │   ├── Red-Team-Office
+    │   ├── Red-Team-Research-Lab
+    │   └── Blue-Team-SOC
     ├── Servers
     │   ├── Infrastructure
     │   ├── Applications
-    │   └── Database
+    │   ├── Database
+    │   ├── Security-Monitoring
+    │   └── Evidence-Services
     ├── Groups
     └── Service-Accounts
 ```
 
-This is a starting structure. Create OUs to support delegated administration and Group Policy scope, not merely to mirror every organizational label.
+This is a starting structure. Create OUs to support delegated administration and Group Policy scope, not merely to mirror every room or physical floor. A workstation's floor location does not by itself determine its security permissions.
 
 ## 5. Account model
 
@@ -57,29 +62,33 @@ This is a starting structure. Create OUs to support delegated administration and
 - Disable accounts promptly during offboarding.
 - Review group membership when a user changes department or role.
 - Avoid shared administrator accounts.
-
-A simple naming convention should be selected before account creation and documented. Do not put real personal details in the public repository.
+- Document a simple account naming convention before creating users.
+- Do not place real personal details in the public repository.
 
 ## 6. Security group strategy
 
-Create groups based on job function and resource access. Examples may include:
+Create groups based on job function and resource access. Examples:
 - `GG-HR-Staff`
 - `GG-Finance-Staff`
 - `GG-IT-Helpdesk`
 - `GG-Network-Admins`
 - `GG-Database-Admins`
 - `GG-RedTeam-Members`
+- `GG-RedTeam-ResearchLab`
+- `GG-Evidence-Custodians`
 - `GG-BlueTeam-Analysts`
 - `GG-BlueTeam-Leads`
 
-These are illustrative group names. Confirm the final naming convention and group nesting strategy before implementation. Use least privilege and avoid placing regular users in broad privileged groups.
+Confirm the final naming convention and group nesting strategy before implementation. Use least privilege and avoid placing regular users in broad privileged groups.
 
 ## 7. Group Policy planning
 
 Plan separate policy scopes for:
 - Standard employee workstations.
 - IT administration workstations.
-- Red Team lab workstations.
+- HR and Finance workstations.
+- Red Team office workstations.
+- Red Team Research Lab workstations.
 - Blue Team analyst workstations.
 - Member servers.
 - Domain controllers.
@@ -101,16 +110,18 @@ Policies may address password and lockout settings, local administrator membersh
 - Keep DBA duties separate from business-record approval.
 - Log account creation, disabling, group changes, privileged logons, and Group Policy changes.
 - Review privileged access periodically.
+- Access to evidence services must be granted through explicit groups and engagement assignments; general domain membership is insufficient.
 
 ## 10. Validation checklist
 
-Before considering the domain implementation complete:
 - [ ] Domain controller is installed and documented.
 - [ ] DNS resolution works for the lab domain.
 - [ ] Test workstation joins the domain.
 - [ ] User accounts and groups follow the documented model.
-- [ ] Group Policy applies to the intended test systems.
+- [ ] Group Policy applies to intended test systems.
 - [ ] Standard users cannot perform unauthorized administration.
+- [ ] Red Team Research Lab workstations receive the intended restricted policy.
+- [ ] Evidence services are accessible only to approved roles.
 - [ ] File and application permissions are tested with representative accounts.
 - [ ] Relevant security events are collected.
 - [ ] Backup and recovery procedures are tested.

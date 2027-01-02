@@ -4,7 +4,7 @@
 
 This document defines the web applications planned for ACME Corporation. They support employee services, IT operations, business administration, client engagements, and security operations.
 
-The applications will be built progressively. The initial implementation may use one Django project with separate application modules and shared identity, authorization, and audit components. Split services only when a clear technical or operational reason exists.
+The applications will be built progressively. The initial implementation may use one Django project with separate application modules and shared identity, authorization, and audit components. Split services only when there is a clear technical or operational reason.
 
 The `.test` hostnames below are illustrative names for a private lab DNS zone. They are not public production domains.
 
@@ -24,7 +24,7 @@ The `.test` hostnames below are illustrative names for a private lab DNS zone. T
 | Security Operations Portal | `soc.acme.test` | Blue Team and approved responders | Alerts, incidents, investigations, and remediation |
 | Database Administration Console | `db-admin.acme.test` | DBA and approved IT staff | Database operations, backups, and monitoring |
 
-The Corporate Website is the only application planned for public-facing access. Internal applications should remain on the internal network or be available only through an explicitly designed secure remote-access path. The Database Administration Console must be restricted to the management network or an approved administrative workstation; it must not be exposed as a general employee website.
+The Corporate Website is the only application planned for public-facing access. Internal applications should remain on the internal network or be available only through an explicitly designed secure remote-access path. The Database Administration Console must be restricted to the management network or an approved administrative workstation.
 
 ## 3. Employee Portal
 
@@ -39,7 +39,7 @@ Planned functions:
 - HR self-service such as leave requests and permitted profile updates.
 - Access to published internal documentation.
 
-Employees should only be able to update fields the business permits them to manage. Changes to sensitive identity or employment information require an approved workflow.
+Employees should only update fields that the business permits them to manage. Changes to sensitive identity or employment information require an approved workflow.
 
 ## 4. IT Helpdesk and Service-Request System
 
@@ -63,9 +63,6 @@ The Helpdesk allows employees to request support and track progress.
 5. The assignee records updates and may request additional information.
 6. The resolution and relevant actions are documented.
 7. The ticket is closed according to the workflow; the history is retained.
-
-### Ticket data
-A ticket should record its identifier, requester, department, category, description, priority, status, assigned team, assignee, timestamps, comments, activity history, permitted attachments, and resolution.
 
 Employees normally see only their own tickets. IT staff manage tickets in their queue. Security incident tickets are restricted to approved responders. Access requests must be approved by the relevant resource owner; submitting a ticket must not automatically grant access.
 
@@ -107,7 +104,7 @@ Access is limited to Finance and specifically approved management roles. Technic
 
 ## 8. Client & Engagement Management
 
-ACME needs a controlled system for managing client organizations and authorized assessment engagements. Management coordinates client relationships, engagement planning, approvals, schedules, and deliverables.
+Management uses this application to coordinate client relationships, engagement planning, approvals, schedules, and deliverables.
 
 Planned functions:
 - Client organization and contact records.
@@ -117,8 +114,9 @@ Planned functions:
 - Assigned consultants and engagement responsibilities.
 - Deliverable, report, and evidence references.
 - Remediation follow-up and retest tracking.
+- Evidence inventory metadata and chain-of-custody references.
 
-Client and assessment data is confidential. Access is restricted to Management and staff assigned to the relevant engagement. Red Team members may access only approved scope and evidence. Finance may access billing-related fields where needed, not full technical assessment evidence.
+Client and assessment data is confidential. Access is restricted to Management and staff assigned to the relevant engagement. Red Team members may access only approved scope and evidence. Finance may access billing-related fields where needed, not full technical assessment evidence. Evidence files should be stored in a restricted digital repository, not as unrestricted application attachments.
 
 ## 9. IT Asset Management
 
@@ -154,14 +152,14 @@ Blue Team members manage operational alerts and investigations. Red Team members
 
 ## 12. Database Administration Console
 
-This is a restricted administrative interface for database platform operations, not a business-data browsing application.
+This is a restricted administrative interface for database platform operations, not unrestricted browsing of all business data.
 
 Planned functions:
 - Database health and availability.
-- Database account and permission administration.
+- Database accounts and permission administration.
 - Backup and restore status.
 - Performance and capacity monitoring.
-- Maintenance records and audit history.
+- Maintenance records and administrative audit history.
 
 Only the Database Administrator and specifically approved IT staff may use it. Administrative access does not imply routine permission to view application records.
 
@@ -175,8 +173,9 @@ Only the Database Administrator and specifically approved IT staff may use it. A
 - Use separate, least-privileged database service accounts.
 - Log privileged and security-sensitive actions without recording secrets.
 - Use synthetic employee, client, and financial data.
-- Add automated tests for permissions and important workflows.
-- Keep vulnerable research copies isolated from the normal enterprise environment.
+- Add tests for permissions and important workflows.
+- Keep intentionally vulnerable research copies isolated from the normal enterprise environment.
+- Apply retention, encryption, and access logging to digital assessment evidence.
 
 ## 14. Development approach and status
 
