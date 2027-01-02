@@ -59,17 +59,22 @@ Department membership does not automatically grant access to every resource asso
 
 The following is a high-level default. Each application must define its own detailed permission rules.
 
-| Resource | Management | IT | HR | Finance | Red Team | Blue Team |
-|---|---|---|---|---|---|---|
-| Employee records | Approved summary | Technical / limited | Full, role-based | None | None by default | Incident need only |
-| Finance system | Approved reports | Technical support | None | Full, role-based | None | None by default |
-| Helpdesk | Submit / approved reporting | Manage assigned queues | Submit / assigned HR tickets | Submit / assigned finance tickets | Submit / assigned lab tickets | Security tickets / assigned incidents |
-| Client & engagement records | Manage and approve | Technical support only | None | Financial fields only as required | Assigned engagements | Incident need only |
-| Asset inventory | Approved reports | Manage technical inventory | Own assigned assets where needed | None | Assigned test assets | View assets needed for incident response |
-| Security Operations Portal | Approved summaries | Technical support by assignment | None | None | Exercise context only when approved | Full operational access by role |
-| Research Lab | No routine access | Approved technical support | None | None | Approved scope | Monitoring access only where configured |
-| Evidence Store | Approved business summary only | Storage maintenance without routine content access | None | None | Assigned evidence only | Incident-approved evidence access |
-| Database administration | No routine access | DBA / approved IT operations | None | None | None | Approved incident support only |
+| Resource | Employee | Management | IT | HR | Finance | Red Team | Blue Team |
+|---|---|---|---|---|---|---|---|
+| Employee Portal | Own | Limited / reports | Technical support | HR functions | Own | Own | Own |
+| Employee records | Own profile | Approved summary | Technical / limited | Full, role-based | None | None by default | Incident need only |
+| Finance system | None | Approved reports | Technical support | None | Full, role-based | None | None by default |
+| Helpdesk | Submit / own | Submit / approved reporting | Manage assigned queues | Submit / assigned HR tickets | Submit / assigned finance tickets | Submit / assigned lab tickets | Security tickets / assigned incidents |
+| Client & engagement records | None | Manage and approve | Technical support only | None | Financial fields only as required | Assigned engagements | Incident need only |
+| Asset inventory | Own assigned assets | Approved reports | Manage technical inventory | Own assigned assets where needed | None | Assigned test assets | View assets needed for incident response |
+| Security Operations Portal | Report an issue | Approved summaries | Technical support by assignment | None | None | Exercise context only when approved | Full operational access by role |
+| Research Lab | None | No routine access | Approved technical support | None | None | Approved scope | Monitoring access only where configured |
+| Evidence Store | None | Approved business summary only | Storage maintenance without routine content access | None | None | Assigned evidence only | Incident-approved evidence access |
+| Database administration | None | No routine access | DBA / approved IT operations | None | None | None | Approved incident support only |
+| Knowledge Base | Read published content | Read / approve designated content | Maintain IT content | Maintain HR content | Maintain Finance content | Read approved procedures | Maintain security procedures |
+| Administrator Portal | None | Business approvals only | Assigned admin functions | HR application admin only | Finance application admin only | None by default | Security application admin only |
+
+The Employee column is the baseline for every staff member; department columns add role-based access.
 
 ## 6. Physical access model
 
@@ -103,6 +108,10 @@ For each evidence item, record:
 - Retention deadline and approved disposal record.
 
 Preserve originals where appropriate and conduct analysis on controlled copies. Do not store real client evidence in this educational repository.
+
+The Evidence Custodian must not be the person who collected the item.
+
+Open decisions: name the custodian and a backup (department to be chosen), and decide where Blue Team incident evidence is stored.
 
 ## 8. Administrative access controls
 

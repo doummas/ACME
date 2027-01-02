@@ -59,37 +59,34 @@ Do not create a separate network for every application unless there is a documen
 ## 5. High-level topology concept
 
 ```text
-                         Simulated Internet
-                                |
-                         [Edge Firewall]
-                                |
-                       [Edge Router / L3]
-                                |
-                         [Core Switching]
-              ________________|____________________
-             |                |                   |
-            DMZ          Internal Zones       Management Zone
-             |                |                   |
-     Corporate Website   Department Access    Network/Admin Tools
-                              |
-                ______________|________________
-               |              |                |
-          User Networks   Server Network   Security Monitoring
-               |              |                |
-       Six Departments   Apps / AD / Files     SIEM / Logs
-                              |
-                       Database Network
-                              |
-                        Restricted DB
+        Simulated Internet
+                |
+          [Edge Router]
+                |
+         [Edge Firewall] -------- DMZ (Corporate Website)
+                |
+     [Core Switching / Routing]
+                |
+    +-----------+-----------+------------------+
+    |           |           |                  |
+ User       Server      Management        Security
+ Networks   Network     Network           Monitoring
+    |           |
+ Six Depts   Apps / AD / Files ---- Database Network (restricted)
 
-       Floor 3 Research Lab ---- Controlled Lab Gateway
-                |                         |
-          Research Targets          Approved access only
+ Research Lab ---- [Controlled Lab Gateway] ---- Research Targets
+                   (approved access only)
 
-       Evidence Store -------- Restricted storage path
+ Evidence Store ---- restricted storage path
 ```
 
+The DMZ has its own firewall interface, so internet traffic to the website does not cross the internal core.
+
 This is a conceptual diagram. Packet Tracer files must contain the actual devices, links, interfaces, VLANs, gateways, routes, ACLs, and verified traffic tests.
+
+### First build
+
+Start with the department user segments, servers, management, and guest (if Wi-Fi is used). Add database, monitoring, research, and evidence segments one at a time, testing each.
 
 ## 6. Department segmentation
 
@@ -177,6 +174,22 @@ Document and later validate flows such as:
 - Evidence services to assigned Red Team users and designated custodians only.
 
 Do not permit broad any-to-any access as a shortcut.
+
+### Starter traffic matrix
+
+Ports are filled in as each service is chosen. Anything not listed is denied.
+
+| Source | Destination | Purpose | Ports | Action |
+|---|---|---|---|---|
+| Employee workstations | Approved internal applications | Daily work | TBD | Allow |
+| Domain-joined clients | AD / DNS services | Sign-in and name resolution | TBD | Allow |
+| Application servers | Their own database services | Application data | TBD | Allow |
+| IT admin workstations | Management interfaces | Administration | TBD | Allow |
+| Approved log sources | Log collection / SIEM | Telemetry | TBD | Allow |
+| DMZ website | Explicitly required backend only | None required for a static site | TBD | Deny until needed |
+| Research Lab management | Research targets | Controlled testing | TBD | Allow when approved |
+| Assigned Red Team users and custodians | Evidence services | Evidence handling | TBD | Allow |
+| Research targets | Corporate networks and internet | Isolation | Any | Deny |
 
 ## 10. Safety and isolation
 

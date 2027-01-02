@@ -51,7 +51,7 @@ Client relationships, proposals, engagement coordination, authorization records,
 | Floor 3 | Offensive security and research | Red Team office, isolated Research Lab, briefing room, restricted Evidence Store | 12 |
 | **Total** | **Three floors, six departments** | | **50** |
 
-The Floor 1 Floor 2 and Floor 3 backgrounds are included under [`Network/Backgrounds/`](Network/Backgrounds/). Floor 3 is specified in [`Physical-Office-Layout.md`](Documentation/Physical-Office-Layout.md); its final drawing is still a planned artifact.
+The Floor 1, Floor 2 and Floor 3 backgrounds are included under [`Network/backgrounds/`](Network/backgrounds/). Floor 3 is specified in [`Physical-Office-Layout.md`](Documentation/Physical-Office-Layout.md).
 
 ## Planned enterprise systems
 
@@ -107,7 +107,7 @@ ACME/
 ├── README.md
 ├── Documentation/
 ├── Network/
-│   ├── Backgrounds/
+│   ├── backgrounds/
 │   ├── Packet-Tracer/
 │   ├── Configurations/
 │   ├── Screenshots/
@@ -121,7 +121,7 @@ ACME/
 └── Reports/
 ```
 
-See [`Documentation/Documentation-Index.md`](Documentation/Documentation-Index.md) for the document map.
+See [`Documentation/Documentation-index.md`](Documentation/Documentation-index.md) for the document map.
 
 ## Safety, scope, and data handling
 

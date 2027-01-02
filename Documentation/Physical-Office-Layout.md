@@ -13,7 +13,7 @@ This document defines the current physical layout baseline for ACME's fictional 
 | 3 | Offensive security and research | Red Team | 12 |
 | **Total** | | **Six departments** | **50** |
 
-The supplied Floor 1 and Floor 2 images are stored in `Network/Backgrounds/`. Floor 3 has a written room specification below; its final image remains to be created.
+The Floor 1, Floor 2 and Floor 3 images are stored in `Network/backgrounds/`.
 
 ## 2. Design principles
 
@@ -176,13 +176,14 @@ Examples:
 Use separate physical backgrounds:
 - `Floor-1-Administration.png`
 - `Floor-2-IT-Blue-Team.png`
-- `Floor-3-Red-Team.png` (planned; not yet supplied)
+- `Floor-3-Red-Team.png`
 
 Place actual Packet Tracer devices and links over the floor backgrounds. Maintain separate logical topology diagrams showing routing, VLANs, gateways, and security boundaries. The background image is visual only; it does not create working devices, cables, VLANs, or connectivity.
 
 ## 9. Open decisions
 
-- Exact room dimensions and the final Floor 3 drawing.
+- Exact room dimensions.
+- A badge-controlled door between Reception and the staff corridor and stairs (recommended; not yet in the Floor 1 drawing).
 - Number and placement of access points, printers, and network outlets.
 - Cable routes and floor distribution points.
 - Physical access-control mechanism.

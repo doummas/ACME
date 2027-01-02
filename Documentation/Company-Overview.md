@@ -139,4 +139,3 @@ Refer to [`Physical-Office-Layout.md`](Physical-Office-Layout.md) for the room-l
 - Exact employee names and per-role assignments (use synthetic identities only).
 - Final device models, server sizing, VLAN IDs, IP ranges, and routing design.
 - Final identity-integration method for internal applications.
-- Floor 3 visual floor-plan background.

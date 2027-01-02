@@ -1,5 +1,15 @@
 # Documentation Changelog
 
+## 2027-01-02 — Analysis fixes
+
+- Fixed folder and file links and updated Floor 3 status.
+- Moved the DMZ to a firewall interface and added a starter traffic matrix.
+- Restored missing access-matrix rows and the Employee baseline column.
+- Added proposed incident severity levels and an evidence-custodian rule.
+- Split the Administration workstation OU.
+- Recorded the website as a static prototype.
+- Removed the outdated repository review note.
+
 ## 2027-01-02 — Three-floor baseline and repository consistency refresh
 
 - Standardized the company at six departments and 50 planned employees.

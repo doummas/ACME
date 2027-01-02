@@ -2,6 +2,10 @@
 
 This directory will contain the source code for ACME's simulated corporate website and internal applications. Applications are planned and must not be described as implemented until code, tests, deployment notes, and documentation exist.
 
+## Current state
+
+`Corporate-Website/` contains a static HTML/CSS prototype. It has no backend: the login and contact forms do not work and must not receive real data. The other applications are planned.
+
 ## Planned applications
 
 - `Corporate-Website/` — simulated public company website.

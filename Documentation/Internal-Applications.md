@@ -24,7 +24,7 @@ The `.test` hostnames below are illustrative names for a private lab DNS zone. T
 | Security Operations Portal | `soc.acme.test` | Blue Team and approved responders | Alerts, incidents, investigations, and remediation |
 | Database Administration Console | `db-admin.acme.test` | DBA and approved IT staff | Database operations, backups, and monitoring |
 
-The Corporate Website is the only application planned for public-facing access. Internal applications remain on the internal network or use a separately designed secure remote-access path. The Database Administration Console must be restricted to a management network or approved administrative workstation.
+The Corporate Website is the only application planned for public-facing access. It must not host or link to the employee login; sign-in belongs to the internal Employee Portal. Internal applications remain on the internal network or use a separately designed secure remote-access path. The Database Administration Console must be restricted to a management network or approved administrative workstation.
 
 ## 3. Employee Portal
 

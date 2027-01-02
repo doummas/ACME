@@ -76,6 +76,15 @@ This plan defines how the simulated ACME Blue Team / SOC should handle security 
 - Update detection logic, policies, or architecture as needed.
 - Retest the relevant security control.
 
+### Severity levels (proposed)
+
+| Level | Meaning in the lab | Response |
+|---|---|---|
+| Critical | Domain or management network compromised, or a research target reaches the corporate network | Contain immediately; Blue Team Lead and Management informed |
+| High | Server, privileged account, or restricted data affected | Contain the same session; Blue Team Lead informed |
+| Medium | One user account or endpoint affected | Investigate and contain |
+| Low | Suspicious event with no confirmed impact | Record and review |
+
 ## 5. Evidence and chain of custody
 
 Each evidence item should have:

@@ -67,6 +67,8 @@ This document defines the initial security baseline for the simulated ACME enter
 - Record evidence identifiers, hashes, collectors, timestamps, access, transfers, retention, and disposal.
 - Remove test data and temporary artifacts when no longer needed.
 
+Open decision: set the retention period for each class of evidence, logs, and backups.
+
 ## 8. Logging and monitoring
 
 Collect appropriate events for:

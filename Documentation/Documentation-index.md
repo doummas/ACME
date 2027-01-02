@@ -6,7 +6,6 @@ This index is the entry point for the ACME project documentation.
 - [Company Overview](Company-Overview.md) — company purpose, six departments, headcount, services, and three-floor allocation.
 - [Business and Technical Requirements](Requirements.md) — department, application, infrastructure, and non-functional requirements.
 - [Physical Office Layout](Physical-Office-Layout.md) — Floor 1, Floor 2, Floor 3, room purposes, and physical security.
-- [Repository Review](Repository-Review.md) — corrections made to the previous live documentation baseline.
 - [Roadmap](Roadmap.md) — learning sequence, implementation phases, exit criteria, and study routine.
 - [Changelog](CHANGELOG.md) — history of documentation changes.
 
@@ -24,7 +23,7 @@ This index is the entry point for the ACME project documentation.
 
 ## Network lab
 - [Network README](../Network/README.md) — Cisco Packet Tracer files, configurations, screenshots, diagrams, and backgrounds.
-- [Backgrounds README](../Network/Backgrounds/README.md) — floor-plan assets and usage guidance.
+- [Backgrounds README](../Network/backgrounds/README.md) — floor-plan assets and usage guidance.
 
 ## Source of truth
 - `Company-Overview.md` is the source of truth for departments, headcount, and company identity.

@@ -34,7 +34,9 @@ corp.acme.test
     │   ├── Red-Team
     │   └── Blue-Team
     ├── Workstations
-    │   ├── Administration
+    │   ├── Management
+    │   ├── HR
+    │   ├── Finance
     │   ├── IT
     │   ├── Red-Team
     │   └── Blue-Team

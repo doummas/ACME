@@ -20,10 +20,10 @@ Network/
 ├── Configurations/
 ├── Screenshots/
 ├── Diagrams/
-└── Backgrounds/
+└── backgrounds/
     ├── Floor-1-Administration.png
     ├── Floor-2-IT-Blue-Team.png
-    ├── Floor-3-Red-Team.png          # planned
+    ├── Floor-3-Red-Team.png
     └── README.md
 ```
 
@@ -42,7 +42,7 @@ Network/
 4. Save the `.pkt` file in `Packet-Tracer/`.
 5. Export or record relevant device configurations in `Configurations/`.
 6. Save screenshots in `Screenshots/`.
-7. Save physical office backgrounds in `Backgrounds/`.
+7. Save physical office backgrounds in `backgrounds/`.
 8. Save separate logical diagrams in `Diagrams/`.
 9. Update `Documentation/Network-Architecture.md` only after a design decision has been studied and validated.
 
