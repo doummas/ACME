@@ -1,11 +1,14 @@
-# Documentation Changelog
-
-## 2027-01-02 — Documentation baseline refresh
-
-- Defined ACME consistently as a cybersecurity services company.
-- Standardized the organization at 50 employees across six departments.
-- Aligned client relationships, engagement coordination, and authorization records with Management and the Client & Engagement Management application.
-- Added the internal application inventory and clarified which systems are public-facing, internal, or restricted administrative tools.
-- Added an initial role-based access-control model and permission definitions.
-- Added a proposed network-zone design while leaving VLAN IDs, IP addressing, and device-level topology open for the ongoing networking study.
-- Added a milestone-based roadmap that reflects the current Cisco Packet Tracer learning stage and the one-hour-per-day study constraint.
+Documentation Changelog
+2027-01-02 — Documentation consistency and design refresh
+- Reconciled the documentation with the six-department, 50-person cybersecurity company model.
+- Aligned department references and staffing with the approved six-department structure.
+- Kept client relationships and engagement coordination under Management.
+- Expanded the department requirements to include Finance and all six departments.
+- Aligned the access-control matrix with the current application inventory and least-privilege model.
+- Preserved the internal application plan and clarified which applications are public-facing, internal, or restricted administrative tools.
+- Kept network VLAN IDs, IP ranges, device models, and firewall rules undecided until networking study and Packet Tracer validation are complete.
+- Added physical office, Active Directory, database, security policy, and incident response design documents.
+- Added a documentation index and Network directory instructions.
+- Preserved the milestone-based roadmap and approximately one-hour-per-day study constraint.
+Documentation status rule
+A document describes a plan unless it explicitly records an implemented and tested result. Update this changelog when substantive project decisions or documentation structures change.

@@ -1,14 +1,14 @@
 # ACME Corporation — Internal Applications
 
-## 1. Purpose
+## 1. Purpose and architecture
 
-This document defines the internal web applications planned for ACME Corporation, a simulated cybersecurity services company. The applications support employee services, IT operations, business administration, client engagements, and security operations.
+This document defines the web applications planned for ACME Corporation. They support employee services, IT operations, business administration, client engagements, and security operations.
 
-The applications will be built progressively. The initial implementation may use one Django project with separate application modules and a shared identity model. Services should only be separated later if a clear technical or operational reason exists.
-
-## 2. Application inventory
+The applications will be built progressively. The initial implementation may use one Django project with separate application modules and shared identity, authorization, and audit components. Split services only when a clear technical or operational reason exists.
 
 The `.test` hostnames below are illustrative names for a private lab DNS zone. They are not public production domains.
+
+## 2. Application inventory
 
 | Application | Example lab hostname | Main users | Purpose |
 |---|---|---|---|
@@ -24,7 +24,7 @@ The `.test` hostnames below are illustrative names for a private lab DNS zone. T
 | Security Operations Portal | `soc.acme.test` | Blue Team and approved responders | Alerts, incidents, investigations, and remediation |
 | Database Administration Console | `db-admin.acme.test` | DBA and approved IT staff | Database operations, backups, and monitoring |
 
-The corporate website is the only application in this list planned for public-facing access. Internal applications should remain on the internal network or be made available only through an explicitly designed secure remote-access path. The database administration console must be restricted to the management network or an approved administrative workstation; it must not be exposed as a general employee website.
+The Corporate Website is the only application planned for public-facing access. Internal applications should remain on the internal network or be available only through an explicitly designed secure remote-access path. The Database Administration Console must be restricted to the management network or an approved administrative workstation; it must not be exposed as a general employee website.
 
 ## 3. Employee Portal
 
@@ -39,7 +39,7 @@ Planned functions:
 - HR self-service such as leave requests and permitted profile updates.
 - Access to published internal documentation.
 
-Employees should only be able to update fields that the business permits them to manage. Changes to sensitive identity or employment information require an approved workflow.
+Employees should only be able to update fields the business permits them to manage. Changes to sensitive identity or employment information require an approved workflow.
 
 ## 4. IT Helpdesk and Service-Request System
 
@@ -65,7 +65,7 @@ The Helpdesk allows employees to request support and track progress.
 7. The ticket is closed according to the workflow; the history is retained.
 
 ### Ticket data
-A ticket should record its identifier, requester, department, category, description, priority, status, assigned team, assignee, timestamps, comments, activity history, attachments where allowed, and resolution.
+A ticket should record its identifier, requester, department, category, description, priority, status, assigned team, assignee, timestamps, comments, activity history, permitted attachments, and resolution.
 
 Employees normally see only their own tickets. IT staff manage tickets in their queue. Security incident tickets are restricted to approved responders. Access requests must be approved by the relevant resource owner; submitting a ticket must not automatically grant access.
 
@@ -81,7 +81,7 @@ Planned functions:
 - View administrative audit events.
 - Review application health information.
 
-Different administrators should have separate responsibilities. For example, a Finance application administrator must not automatically gain HR access, and an IT platform administrator must not automatically read all business records. High-impact operations should be logged and may require reauthentication or approval.
+Administrators have scoped responsibilities. A Finance application administrator must not automatically gain HR access, and an IT platform administrator must not automatically read all business records. High-impact operations should be logged and may require reauthentication or approval.
 
 ## 6. HR Management System
 
@@ -107,7 +107,7 @@ Access is limited to Finance and specifically approved management roles. Technic
 
 ## 8. Client & Engagement Management
 
-ACME is a cybersecurity services company and needs a controlled system for managing client organizations and authorized assessment engagements. Management uses this application to coordinate client relationships, engagement planning, approvals, schedules, and deliverables.
+ACME needs a controlled system for managing client organizations and authorized assessment engagements. Management coordinates client relationships, engagement planning, approvals, schedules, and deliverables.
 
 Planned functions:
 - Client organization and contact records.
@@ -118,7 +118,7 @@ Planned functions:
 - Deliverable, report, and evidence references.
 - Remediation follow-up and retest tracking.
 
-Client and assessment data is confidential. Access is restricted to Management and staff assigned to the relevant engagement. Red Team members may only access approved scope and evidence. Finance may access billing-related fields where needed, not full technical assessment evidence.
+Client and assessment data is confidential. Access is restricted to Management and staff assigned to the relevant engagement. Red Team members may access only approved scope and evidence. Finance may access billing-related fields where needed, not full technical assessment evidence.
 
 ## 9. IT Asset Management
 
@@ -163,57 +163,23 @@ Planned functions:
 - Performance and capacity monitoring.
 - Maintenance records and audit history.
 
-Access is restricted to the Database Administrator and approved IT personnel. Application service accounts must have narrowly scoped permissions. Database administration does not automatically authorize reading all HR, Finance, client, or security data.
+Only the Database Administrator and specifically approved IT staff may use it. Administrative access does not imply routine permission to view application records.
 
-## 13. Authentication and integration plan
+## 13. Shared technical and security requirements
 
-Development should progress in stages:
-
-1. Build application functionality with local test accounts and synthetic data.
-2. Implement server-side authorization and role checks.
-3. Establish a consistent user, department, and role model.
-4. Deploy and understand Active Directory.
-5. Select an appropriate identity-integration approach, such as LDAP-backed authentication or an identity provider using standard single sign-on protocols.
-6. Integrate applications only after the identity design is documented and tested.
-7. Add centralized audit logging and correlation identifiers.
-
-Do not store directory administrator credentials in application configuration. Applications should use a narrowly privileged integration identity where required.
-
-## 14. Development order
-
-### First application cycle
-1. Corporate Website.
-2. Employee Portal.
-3. IT Helpdesk.
-4. Administrator Portal.
-
-### Second application cycle
-5. HR Management.
-6. IT Asset Management.
-7. Internal Knowledge Base.
-8. Finance System.
-9. Client & Engagement Management.
-
-### Third application cycle
-10. Security Operations Portal.
-11. Database Administration Console.
-12. Identity integration and centralized audit logging.
-13. Application-to-application integrations where required.
-
-This is a future build order. It does not mean the applications currently exist.
-
-## 15. Common security requirements
-
-- Enforce authorization on the server for every sensitive operation.
-- Apply least privilege and separation of duties.
-- Protect sessions and authentication secrets.
-- Validate inputs and safely handle uploaded files.
-- Protect against common web vulnerabilities, including CSRF, injection, and broken access control.
-- Restrict access to sensitive employee, financial, client, and security information.
-- Log administrative and security-sensitive changes without recording passwords or session tokens.
-- Use synthetic data throughout the educational lab.
+- Enforce authentication and authorization server-side.
+- Use application roles and resource-level checks; do not rely on hidden UI elements.
+- Keep internal applications private.
+- Use TLS for deployed lab services when configured.
+- Validate inputs and handle errors safely.
+- Use separate, least-privileged database service accounts.
+- Log privileged and security-sensitive actions without recording secrets.
+- Use synthetic employee, client, and financial data.
+- Add automated tests for permissions and important workflows.
 - Keep vulnerable research copies isolated from the normal enterprise environment.
 
-## 16. Implementation status
+## 14. Development approach and status
 
-All applications in this document are planned requirements. They must be designed, implemented, tested, and documented before being marked complete.
+A sensible initial order is Corporate Website, Employee Portal, Helpdesk, and Administrator Portal, followed by HR, Asset Management, Knowledge Base, Finance, Client & Engagement Management, Security Operations, and the Database Administration Console.
+
+The application list is a plan. No application should be marked implemented until its code, tests, deployment notes, and documentation exist.
