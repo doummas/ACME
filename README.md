@@ -48,7 +48,6 @@ Client relationships and engagement coordination are handled by Management.
 | Floor 3 — Red Team | Red Team workspace, isolated research lab, briefing room, secure evidence store | 12 |
 | **Total** | **Three floors, six departments** | **50** |
 
-The Floor 1 and Floor 2 plans are available as visual references. The Floor 3 room arrangement is specified in `Documentation/Physical-Office-Layout.md`; its final drawing still needs to be created and reviewed.
 
 ## Planned enterprise systems
 
