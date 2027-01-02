@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ACME Corporation — Company Overview
 
 ## 1. Purpose of this document
@@ -98,7 +97,7 @@ ACME's simulated business activities include:
 - Security monitoring and incident response.
 - Detection engineering and security consulting.
 
-A dedicated Sales department is not part of the current organization. Client administration, engagement planning, contract-related records, schedules, and deliverables are handled through Management and the Client & Engagement Management application. Finance handles billing and financial records.
+Client administration, engagement planning, authorization records, schedules, deliverables, and follow-up are coordinated by Management through the Client & Engagement Management application. Finance maintains billing and financial records.
 
 ## 5. Required enterprise systems
 
@@ -158,34 +157,3 @@ The following are planning assumptions, not completed implementation decisions:
 - Employee and client information is synthetic.
 - Network VLAN IDs, subnets, firewall rules, server sizing, and final product choices will be set in the Network Architecture and implementation documents after the relevant learning and lab work.
 - The final identity-integration approach will be selected after the Active Directory environment is operational.
-=======
-# 🏢 ACME Corporation — Enterprise Lab Blueprint
-
-> **Simulated Organization Profile**
-> * **Company Name:** ACME Corporation
-> * **Industry:** Cybersecurity Services
-> * **Total Headcount:** 50 Simulated Employees
-> * **Core Departments:** Management, IT, HR, Finance, Sales, Red Team, Blue Team
-
----
-
-## 🎯 Project Objectives
-* **Build from Scratch:** Stand up a realistic, end-to-end enterprise environment.
-* **Understand Architecture:** Map how infrastructure, applications, identity, authorization, and networks interact.
-* **Validate & Harden:** Implement security controls, run authorized assessments, remediate vulnerabilities, and improve defenses.
-
----
-
-## 👥 Organizational Structure & Roles
-
-| Department | Headcount | Primary Responsibilities |
-| :--- | :---: | :--- |
-| **Management** | 3 | Company administration, policy sign-off, risk acceptance, budget & scope approvals |
-| **IT** | 7 | Windows Server/AD administration, DNS/DHCP, patching, helpdesk triage, backups |
-| **HR** | 4 | Employee lifecycle (onboarding/offboarding), roster changes, HR app administration |
-| **Finance** | 3 | Financial operations, accounting/ERP workflows, invoice & payroll approvals |
-| **Sales** | 8 | CRM/portal usage, customer quotes, primary targets for phishing & external app testing |
-| **Red Team** | 10 | Threat emulation, AD/privilege escalation testing, web app assessments, reporting |
-| **Blue Team** | 15 | SIEM/EDR monitoring, alert triage, incident containment, forensics, detection engineering |
-| **Total** | **50** | *Full simulated enterprise workforce* |
->>>>>>> 822b8d94ff95be9a26bb70d1d5484e1b72363908

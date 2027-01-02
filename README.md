@@ -1,297 +1,147 @@
 # ACME Corporation — Enterprise Infrastructure & Cybersecurity Lab
 
-![Project Status](https://img.shields.io/badge/Status-In%20Development-orange)
-![Project Type](https://img.shields.io/badge/Type-Enterprise%20Simulation-blue)
-![Focus](https://img.shields.io/badge/Focus-Infrastructure%20%7C%20Cybersecurity-red)
+![Project status](https://img.shields.io/badge/status-planning%20%26%20learning-orange)
+![Project type](https://img.shields.io/badge/type-enterprise%20homelab-blue)
+![Focus](https://img.shields.io/badge/focus-cybersecurity%20%7C%20infrastructure-red)
 
-## 1. Project Overview
+ACME Corporation is a fictional **cybersecurity services company** that is being designed and built as a hands-on enterprise infrastructure and security lab.
 
-ACME Corporation is a fictional cybersecurity company whose complete IT infrastructure will be designed, developed, deployed, and secured from scratch.
+The project will simulate the internal IT environment of a 50-person cybersecurity company. It will include enterprise networking, Windows Server, Active Directory, employee workstations, internal web applications, databases, file services, and security monitoring. Once the environment is understood and secured, isolated research copies will be used for authorized penetration testing, vulnerability research, red-team simulation, and blue-team detection exercises.
 
-This project aims to simulate a real-world enterprise environment, including corporate networks, Windows infrastructure, Active Directory, internal applications, databases, and security monitoring systems.
+The purpose is to learn by building: understand each system, how it communicates, which identities can access it, what data it handles, and how its security controls work.
 
-The environment will serve as a practical learning and research platform for enterprise infrastructure engineering, web development, system administration, penetration testing, vulnerability research, and red team operations.
+> **Project status:** Planning and foundational networking study. The network architecture has not yet been finalized or deployed.
 
-The objective is not simply to deploy services, but to understand how every component works, communicates, and interacts with the rest of the enterprise.
+## Project at a glance
 
-## 2. Company Profile
-
-| Property | Description |
+| Item | Plan |
 |---|---|
-| Company name | ACME Corporation |
-| Industry | Cybersecurity Services |
-| Planned employees | 50 |
-| Departments | Management, IT, HR, Finance, Sales, Red Team, Blue Team |
-| Environment | Simulated enterprise infrastructure |
-| Deployment | Virtualized environment |
-| Main objective | Enterprise engineering and cybersecurity research |
+| Organization | ACME Corporation |
+| Business | Cybersecurity services and consulting |
+| Planned workforce | 50 people |
+| Departments | Management, IT, HR, Finance, Red Team, Blue Team |
+| Environment | Local, virtualized enterprise lab |
+| Main learning areas | Networking, Windows/AD, web development, databases, security operations, penetration testing |
+| Main repository purpose | Architecture, implementation notes, source code, test evidence, and reports |
 
-## 3. Organizational Structure
+## Organization
 
-The company is divided into seven departments.
-
-| Department | Employees | Responsibilities |
+| Department | Planned headcount | Main responsibility |
 |---|---:|---|
-| Management | 3 | Company administration and strategic decisions |
-| IT | 7 | Infrastructure administration and technical support |
-| HR | 4 | Employee records and human resources management |
-| Finance | 3 | Financial operations and company finances |
-| Sales | 8 | Customer relations, quotes and CRM use |
-| Red Team | 10 | Authorized security assessments and attack simulation |
-| Blue Team | 15 | Security monitoring, defense and incident response |
+| Management | 4 | Company direction, approvals, operations, and client-engagement oversight |
+| IT | 9 | Network, systems, databases, infrastructure, and user support |
+| HR | 5 | Employee records, recruitment, onboarding, offboarding, and leave administration |
+| Finance | 4 | Accounting, budgets, invoices, expenses, and financial operations |
+| Red Team | 12 | Authorized penetration tests, vulnerability assessments, and adversary simulation |
+| Blue Team | 16 | Monitoring, detection, incident response, and defensive improvement |
 | **Total** | **50** | |
 
-### Department Responsibilities
+Client relationships, engagement planning, authorization records, and deliverables are coordinated by Management through the Client & Engagement Management application. Finance handles billing and financial records. See [Company Overview](Documentation/Company-Overview.md).
 
-**Management**
-- Manage company operations.
-- Make organizational decisions.
-- Access company-level reports.
+## Planned enterprise capabilities
 
-**IT Department**
-- Manage enterprise infrastructure.
-- Administer servers and services.
-- Provide employee technical support.
-- Maintain network and system availability.
+- **Networking:** routers, managed switches, VLANs, routing, firewalling, ACLs, DNS, DHCP, NAT, and a DMZ.
+- **Windows and identity:** Windows Server, Active Directory Domain Services, domain users and groups, Organizational Units, Group Policy, and file services.
+- **Applications:** corporate website, employee portal, helpdesk, administrator portal, HR, Finance, client/engagement management, asset management, knowledge base, and security operations portal.
+- **Data:** PostgreSQL or another selected database platform, application data, access controls, backup, and recovery.
+- **Security operations:** endpoint telemetry, Windows event logging, centralized log collection, alert triage, incident handling, and remediation tracking.
 
-**HR Department**
-- Manage employee records.
-- Handle recruitment and employee information.
-- Maintain HR-related applications.
+These are planned capabilities, not claims that the systems have already been deployed.
 
-**Finance Department**
-- Manage financial operations.
-- Maintain financial records.
-- Use financial management applications.
+## Internal applications
 
-**Sales**
-- Manage customer relationships and quotes.
-- Use the customer system.
+| Application | Purpose | Intended users |
+|---|---|---|
+| Corporate Website | Public company information and contact details | External visitors |
+| Employee Portal | Internal landing page, announcements, profile, and application links | All employees |
+| IT Helpdesk | Support tickets and service requests | Employees and IT |
+| Administrator Portal | Restricted application and account administration | Specifically authorized administrators |
+| HR Management | Employee records and HR workflows | HR and permitted employee self-service |
+| Finance System | Expenses, invoices, budgets, and financial records | Finance and approved management |
+| Client & Engagement Management | Client records, scope, schedules, consultants, deliverables | Management and assigned engagement staff |
+| IT Asset Management | Hardware, software, assignments, maintenance | IT and approved asset owners |
+| Knowledge Base | Internal policies, guides, and procedures | All employees, with controlled editing |
+| Security Operations Portal | Alerts, incidents, investigations, remediation | Blue Team and approved responders |
+| Database Administration Console | Database health, users, backups, and maintenance | DBA and approved IT staff |
 
-**Red Team**
-- Conduct authorized penetration tests.
-- Assess enterprise infrastructure security.
-- Investigate vulnerabilities.
-- Simulate controlled attack scenarios.
+See [Internal Applications](Documentation/Internal-Applications.md).
 
-**Blue Team**
-- Monitor enterprise infrastructure.
-- Investigate security alerts.
-- Analyze system and network activity.
-- Respond to security incidents.
-- Improve security monitoring and defenses.
+## Documentation
 
-## 4. Required Enterprise Systems
+- [Company Overview](Documentation/Company-Overview.md) — company profile, staffing, departments, services, and requirements.
+- [Access Control](Documentation/Access-Control.md) — roles, permission definitions, and initial access matrix.
+- [Internal Applications](Documentation/Internal-Applications.md) — applications, users, workflows, and security requirements.
+- [Network Architecture](Documentation/Network-Architecture.md) — design requirements and proposed logical zones; final addressing and topology remain to be completed.
+- [Roadmap](Documentation/Roadmap.md) — staged learning and implementation plan.
 
-The planned environment will contain the following components.
-
-### Windows Infrastructure
-- Windows Server.
-- Active Directory Domain Services.
-- Domain users and security groups.
-- Organizational Units.
-- Group Policy.
-- Windows employee workstations.
-- File servers.
-
-### Network Infrastructure
-- Enterprise network.
-- DNS.
-- DHCP.
-- Firewall and network gateway.
-- Network segmentation.
-- Internal and external network boundaries.
-
-### Web Applications
-- Corporate website.
-- Employee portal.
-- HR management application.
-- Finance application.
-- IT helpdesk application.
-- Internal APIs.
-
-### Database Infrastructure
-- Database server.
-- Application databases.
-- Database access management.
-- Backup and recovery.
-
-### Security Infrastructure
-- Security monitoring system.
-- Windows event logging.
-- Sysmon.
-- Centralized log collection.
-- Security alert monitoring.
-- Vulnerability assessment capabilities.
-
-## 5. Access Control Model
-
-The following table defines the initial planned access permissions for each department.
-
-| Resource | Management | HR | Finance | IT | Sales | Red Team | Blue Team |
-|---|---|---|---|---|---|---|---|
-| Employee records | Limited | Full | None | Limited | None | Request | Necessary |
-| Financial system | Read | None | Full | Technical | None | None | None |
-| Helpdesk | Submit | Submit | Submit | Full | Submit | Submit | Necessary |
-| Customer system | Read | None | Limited | Technical | Limited | None | Necessary |
-
-### Access Control Principles
-
-The enterprise will follow the principle of least privilege.
-
-Each department should receive only the permissions necessary to perform its responsibilities.
-
-Access permissions will be implemented and enforced through appropriate application-level authorization, Active Directory groups, and infrastructure access controls.
-
-The access levels are defined in [Access-Control.md](Documentation/Access-Control.md).
-
-## 6. Project Objectives
-
-The main objectives of this project are:
-
-1. Build a complete enterprise environment from scratch.
-2. Design and configure an enterprise network.
-3. Understand Windows Server and Active Directory.
-4. Develop corporate web applications and internal services.
-5. Understand how databases and applications communicate.
-6. Implement enterprise authentication and authorization.
-7. Configure access controls and network security.
-8. Implement security monitoring and logging.
-9. Conduct authorized infrastructure and application security assessments.
-10. Identify, document, and remediate vulnerabilities.
-11. Understand red team and blue team operations.
-12. Develop practical enterprise cybersecurity skills.
-
-## 7. Development Roadmap
-
-The project will be developed through progressive phases.
-
-- [x] Create the project repository.
-- [x] Establish initial repository structure.
-- [x] Define company overview.
-- [x] Finalize organizational structure.
-- [ ] Define detailed access-control policies.
-- [ ] Design enterprise network architecture.
-- [ ] Set up virtualization environment.
-- [ ] Deploy Windows Server.
-- [ ] Configure Active Directory.
-- [ ] Develop corporate web applications.
-- [ ] Implement database infrastructure.
-- [ ] Integrate enterprise authentication.
-- [ ] Configure network segmentation and firewalls.
-- [ ] Implement security monitoring.
-- [ ] Conduct web application security assessments.
-- [ ] Conduct internal infrastructure assessments.
-- [ ] Perform controlled red team exercises.
-- [ ] Perform blue team detection exercises.
-- [ ] Remediate vulnerabilities.
-- [ ] Complete final documentation.
-
-## 8. Security Assessment Strategy
-
-Once the enterprise environment is functional, it will be used for controlled security assessments.
-
-### Web Application Security
-- Authentication and session management.
-- Authorization and access control.
-- API security.
-- Business logic vulnerabilities.
-- Input validation.
-- Data exposure.
-
-### Infrastructure Security
-- Active Directory security.
-- Windows server configuration.
-- User and group permissions.
-- Network segmentation.
-- Service configuration.
-- Infrastructure access controls.
-
-### Red Team Exercises
-- Authorized attack simulation.
-- Attack-surface assessment.
-- Security weakness identification.
-- Attack-path documentation.
-- Technical reporting.
-
-### Blue Team Exercises
-- Security event monitoring.
-- Log analysis.
-- Threat detection.
-- Incident investigation.
-- Detection improvement.
-- Security remediation.
-
-All security assessments will be restricted to infrastructure owned by the project or explicitly authorized for testing.
-
-## 9. Documentation
-
-The project will maintain technical documentation covering:
-
-- Company requirements.
-- Organizational structure.
-- Network architecture.
-- Active Directory design.
-- Infrastructure configuration.
-- Application architecture.
-- Database design.
-- Access-control policies.
-- Security assessments.
-- Vulnerability findings.
-- Remediation procedures.
-
-## 10. Repository Structure
+## Planned repository layout
 
 ```text
 ACME/
-│
 ├── README.md
-│
 ├── Documentation/
 │   ├── Company-Overview.md
-│   ├── Requirements.md
 │   ├── Access-Control.md
-│   ├── Roadmap.md
-│   └── Network-Architecture.md (planned)
-│
+│   ├── Internal-Applications.md
+│   ├── Network-Architecture.md
+│   └── Roadmap.md
 ├── Network/
-│
 ├── Windows-Server/
-│
 ├── Active-Directory/
-│
 ├── Web-Applications/
-│
+│   ├── Corporate-Website/
+│   ├── Employee-Portal/
+│   ├── Helpdesk/
+│   ├── Admin-Portal/
+│   ├── HR-System/
+│   ├── Finance-System/
+│   ├── Client-Engagement-Management/
+│   ├── Asset-Management/
+│   ├── Knowledge-Base/
+│   └── Security-Operations-Portal/
 ├── Database/
-│
 ├── Security/
-│
 ├── Monitoring/
-│
 └── Reports/
 ```
 
-## 11. Project Status
+Folders may be added when implementation begins. Do not create empty folders just to make the tree look complete; add them when there is content to maintain.
 
-**Current phase: Company planning and documentation.**
+## Development methodology
 
-The organizational structure is defined. Detailed access-control policies are next.
+1. Define business requirements and department responsibilities.
+2. Learn networking and design the logical and physical network.
+3. Validate the topology in Cisco Packet Tracer.
+4. Build the virtualized environment.
+5. Deploy Windows Server and Active Directory.
+6. Develop the internal applications and database layer.
+7. Integrate identity, access control, and audit logging.
+8. Add monitoring and defensive capabilities.
+9. Document and secure the baseline environment.
+10. Create isolated, intentionally vulnerable research copies.
+11. Conduct authorized assessments and record reproducible findings.
+12. Remediate weaknesses and retest.
 
-The next development milestone is designing the network architecture before deploying the virtualized infrastructure.
+## Current learning status
 
-## 12. Authors
+The introductory **Getting Started with Cisco Packet Tracer** certificate was completed on 31 December 2026. Networking study and Packet Tracer practice are the current focus. The next planned step is a structured Cisco networking course after the current Packet Tracer learning is complete.
 
-- **Doummas**: documentation and access-control design
-- **Yahya Sammoud**: website and initial documentation
+The project is intentionally paced around approximately one hour of study per day, alongside school responsibilities. Progress is measured by understanding and tested milestones, not by rushing through the roadmap.
 
-Areas of interest:
-- Cybersecurity
-- Enterprise Infrastructure
-- Red Teaming
-- Blue Teaming
-- Vulnerability Research
-- Web Application Security
+## Safety and data handling
+
+- Test only systems owned by this project or explicitly authorized for testing.
+- Use synthetic employee, client, and financial data.
+- Keep intentionally vulnerable systems on isolated virtual networks.
+- Do not expose vulnerable lab services to the public internet.
+- Define written scope and rules of engagement before each assessment.
+- Use snapshots and backups before making risky lab changes.
+- Record sensitive administrative activity and remove test artifacts after exercises.
+
+## Author
+
+**Doummas** — learning and building in enterprise networking, infrastructure, web application security, red teaming, blue teaming, and vulnerability research.
 
 ---
 
-*ACME Corporation is an educational enterprise engineering and cybersecurity project designed to develop practical knowledge through building, understanding, securing, and assessing a complete simulated corporate environment.*
+*ACME Corporation is an educational, personal engineering project. All company employees, clients, and business records are simulated.*

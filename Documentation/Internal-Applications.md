@@ -107,7 +107,7 @@ Access is limited to Finance and specifically approved management roles. Technic
 
 ## 8. Client & Engagement Management
 
-ACME is a cybersecurity services company and needs to manage client organizations and authorized assessment engagements. This application replaces the need for a separate Sales department in the current organizational design.
+ACME is a cybersecurity services company and needs a controlled system for managing client organizations and authorized assessment engagements. Management uses this application to coordinate client relationships, engagement planning, approvals, schedules, and deliverables.
 
 Planned functions:
 - Client organization and contact records.
