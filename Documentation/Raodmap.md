@@ -154,7 +154,6 @@ A flexible one-hour session can be divided as follows:
 - 15–20 minutes: hands-on Packet Tracer or lab practice.
 - 5 minutes: notes and project documentation.
 
-During exams or heavy school weeks, reduce the workload or pause the project. Do not compensate by sacrificing sleep or schoolwork.
 
 ## 6. Progress tracking rules
 
