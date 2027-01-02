@@ -1,5 +1,13 @@
 # Documentation Changelog
 
+## 2027-01-02 — Match documents to repository contents
+
+- Recorded that the static website prototype was removed.
+- Removed index links to two documents that do not exist.
+- Corrected floor-plan image paths.
+- Added the SideProject folder to the repository structure and gave it a README.
+- Regenerated the package manifest.
+
 ## 2027-01-02 — Analysis fixes
 
 - Fixed folder and file links and updated Floor 3 status.

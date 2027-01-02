@@ -16,7 +16,7 @@ The project owner is in high school and can usually dedicate approximately one h
 - [x] Draft company, access-control, and internal-application requirements.
 - [x] Complete the introductory Getting Started with Cisco Packet Tracer certificate on 31 December 2026.
 - [x] Begin studying Cisco Packet Tracer and networking fundamentals.
-- [x] Create a static HTML/CSS prototype of the corporate website (no backend).
+- [ ] Rebuild the corporate website (the first static prototype was removed on 2027-01-02).
 - [ ] Complete the current Packet Tracer learning and practical exercises.
 - [ ] Begin the planned Cisco networking course.
 - [ ] Design and validate the ACME network topology.

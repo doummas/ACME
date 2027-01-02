@@ -21,9 +21,11 @@ Network/
 ├── Screenshots/
 ├── Diagrams/
 └── backgrounds/
-    ├── Floor-1-Administration.png
-    ├── Floor-2-IT-Blue-Team.png
-    ├── Floor-3-Red-Team.png
+    ├── floor1/Floor-1-Administration.png.png
+    ├── floor2/Floor-2-IT-Blue-Team.png.png
+    ├── floor3/Floor-3-Red-Team.png.png
+    ├── headquarter.png
+    ├── departements.png
     └── README.md
 ```
 

@@ -4,7 +4,7 @@ This directory will contain the source code for ACME's simulated corporate websi
 
 ## Current state
 
-`Corporate-Website/` contains a static HTML/CSS prototype. It has no backend: the login and contact forms do not work and must not receive real data. The other applications are planned.
+No application code is in the repository. An early static website prototype was removed on 2027-01-02. All applications below are planned.
 
 ## Planned applications
 

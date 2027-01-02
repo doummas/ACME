@@ -4,7 +4,6 @@ This index is the entry point for the ACME project documentation.
 
 ## Company and planning
 - [Company Overview](Company-Overview.md) — company purpose, six departments, headcount, services, and three-floor allocation.
-- [Business and Technical Requirements](Requirements.md) — department, application, infrastructure, and non-functional requirements.
 - [Physical Office Layout](Physical-Office-Layout.md) — Floor 1, Floor 2, Floor 3, room purposes, and physical security.
 - [Roadmap](Roadmap.md) — learning sequence, implementation phases, exit criteria, and study routine.
 - [Changelog](CHANGELOG.md) — history of documentation changes.
@@ -12,7 +11,6 @@ This index is the entry point for the ACME project documentation.
 ## Architecture and security
 - [Network Architecture](Network-Architecture.md) — physical-to-logical mapping, network zones, traffic requirements, and open design decisions.
 - [Active Directory Design](Active-Directory-Design.md) — domain naming, OUs, accounts, groups, and Group Policy planning.
-- [Database Architecture](Database-Architecture.md) — data domains, ownership, service accounts, storage, and evidence metadata.
 - [Access Control](Access-Control.md) — role definitions, application permissions, physical access, and evidence custody.
 - [Security Policies](Security-Policies.md) — identity, physical, network, application, data, logging, and testing policies.
 - [Incident Response Plan](Incident-Response-Plan.md) — incident roles, workflow, evidence handling, and closure.
