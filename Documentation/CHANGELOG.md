@@ -5,8 +5,8 @@
 - Recorded that the static website prototype was removed.
 - Removed index links to two documents that do not exist.
 - Corrected floor-plan image paths.
-- Added the SideProject folder to the repository structure and gave it a README.
-- Regenerated the package manifest.
+- Moved the home network file to `Network/Packet-Tracer/` and removed the course activity file.
+- Removed the package manifest because Git already lists the files.
 
 ## 2027-01-02 — Analysis fixes
 
